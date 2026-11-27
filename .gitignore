@@ -26,3 +26,6 @@ golden_set_labels/
 sources/
 *.jpeg
 southindiantopfellowdusribar.pdf
+
+# pack sent to the research helper (copies of files kept elsewhere in the repo)
+for_guide/

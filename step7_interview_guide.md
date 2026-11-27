@@ -1,6 +1,6 @@
-# Interview guide, DRAFT (20–25 minutes)
+# Interview guide (20–25 minutes)
 
-*Draft written 26 Nov. It will be sharpened once step 5 picks the target segment and opportunity. The core method stays the same.*
+*Draft written 26 Nov. Sharpened 28 Nov: section 6 adds four follow-ups for the five opportunities the brief allows, as ranked by the Discovery Engine. The copy sent to the interviewer is `for_guide/research_pack_for_guide.docx`.*
 
 ## Method, and why
 **Semi-structured interview built around a "home-needs timeline".** We start from their last UC booking (the *anchor*) and walk forward week by week through **every** home job that came up afterwards, asking how each one got handled.
@@ -56,8 +56,13 @@ For **each** job they mention:
 **Q7.** "Has anything ever made you think twice about booking UC again?"
 **Q8.** "In general, do you plan home stuff ahead, deal with it when it breaks, or avoid it as long as possible?" *(planned / reactive / avoided)*
 
-## 6. Ideas (3 min) *(added after step 8, if we test concepts)*
-*(placeholder)*
+## 6. Four follow-ups (4 min, only for what didn't come up by itself)
+These test the five opportunities the brief allows: preferred professional, hiring the same pro off the app, can't find a service UC offers, small jobs, no reminder when a service is due. Ask each only if the person hasn't already talked about it. In the notes, mark each **U** (raised unprompted) or **P** (only after asking). Unprompted answers count for more.
+
+- **F1. Same professional.** "Have you ever wanted the same professional again? What did you do?" *(If they took the pro's number or booked them directly: "How did that come about? Why that way and not the app?")*
+- **F2. Knowing what UC does.** Read out: salon at home, spa or massage, men's grooming, home cleaning, pest control, AC and appliance repair, plumber, electrician or carpenter, painting, water purifier or smart lock. "Which of these did you know Urban Company does? Have you needed any of them recently? How did you get it done?"
+- **F3. Small jobs.** "Think of the smallest home job you had in the last few months, like a loose switch or a dripping tap. How did it get done? Would you book an app for something that small? Why or why not?"
+- **F4. When it's due again.** "For the service you last booked, when will you need it next? How will you know it's time?"
 
 ## 7. End (30 sec)
 > "This really helps, thank you! Could you spare 15 minutes in a few days to try a small prototype?"
@@ -83,6 +88,7 @@ For **each** job they mention:
 | **Q6** What would bring them back / keeps them | |
 | **Q7** What made them think twice | |
 | **Q8** Planner / reactive / avoider | |
+| **F1–F4** Same pro · knowing what UC does · small jobs · when it's due (each marked U or P) | |
 | **Prototype test?** | yes / no, when |
 | **Best quote** (exact words) | |
 

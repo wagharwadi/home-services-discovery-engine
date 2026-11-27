@@ -170,3 +170,6 @@ Based on 9,961 core-category items from 6 public sources, tagged by one model, w
   - Before the first push, all 51 files were scanned for API keys, names, emails and phone numbers (none found), and the app was run from a clean copy with no API keys (all 4 tabs, every split, no errors).
   - The host's plain link shows a badge with the owner's GitHub profile. The `?embed=true` link hides it, so that is the link used in the deck and in this log (keeps the Fellow's name off the submission).
   - Live check: "Ask the data" answered a test question from 28 matching comments with every citation and all 3 quotes verified (2 Gemini calls).
+  - **Golden set, survey and interviews handed to a second person** (the Fellow's guide), with a written pack (`for_guide/`). Labelling stays by hand with no AI tools.
+  - The labeller's copy of the golden set drops the `pick_reason` column (e.g. "probably off-topic"), so the labels aren't steered by why an item was picked. The AI still has no answers for the 24 items.
+  - The interview guide gained four follow-ups (F1–F4) for the five opportunities the brief allows, each marked unprompted or prompted in the notes.
