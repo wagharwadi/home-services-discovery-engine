@@ -79,6 +79,7 @@ header[data-testid="stHeader"]{background:transparent;height:0}
   display:inline-flex;align-items:center}
 .hs-pill.case{padding:7px 16px}
 .hs-logo{height:26px;width:auto;display:block}
+.hs-markimg{width:36px;height:36px;display:block}
 .hs-pill .l{color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
 .hs-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:8px 0 6px}
 .hs-card{border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;background:#fff}
@@ -411,14 +412,19 @@ ticks = [("RAW ITEMS", f"{raw_total:,}"), ("RELEVANT AFTER CLEANING", f"{len(ite
          ("AI-TAGGED", f"{len(tagged):,}" + ("" if pct_done > 99 else f" ({pct_done:.0f}%)")),
          ("SOURCES", "7"), ("THEMES", str(len(themes["themes"])) if themes else "pending"),
          ("QUOTES VERIFIED", f"{rel.quote_ok.mean() * 100:.0f}%" if len(rel) else "-")]
-logo_f = ROOT / "assets" / "case_logo.png"   # names the company being studied; the app's own mark stays the house icon
-case_html = (f'<img class="hs-logo" alt="Urban Company" src="data:image/png;base64,{base64.b64encode(logo_f.read_bytes()).decode()}">'
-             if logo_f.exists() else "Urban Company")
+def img64(path: Path, cls: str, alt: str) -> str:
+    return f'<img class="{cls}" alt="{alt}" src="data:image/png;base64,{base64.b64encode(path.read_bytes()).decode()}">'
+
+
+logo_f, mark_f = ROOT / "assets" / "case_logo.png", ROOT / "assets" / "case_mark.png"   # the company being studied
+case_html = img64(logo_f, "hs-logo", "Urban Company") if logo_f.exists() else "Urban Company"
 house = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5BD3" stroke-width="2.2" stroke-linecap="round" '
          'stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>')
 st.markdown(
-    f'<div class="hs-nav"><div class="hs-brand"><div class="hs-mark">{house}</div>Home Services Discovery Engine</div>'
-    '<div class="hs-chip">Independent student research · public data only</div></div>'
+    '<div class="hs-nav"><div class="hs-brand">'
+    + (img64(mark_f, "hs-markimg", "Urban Company") if mark_f.exists() else f'<div class="hs-mark">{house}</div>')
+    + 'Home Services Discovery Engine</div>'
+    '<div class="hs-chip">Independent student research · not affiliated with Urban Company</div></div>'
     '<div class="hs-ticker">' + "".join(f'<span class="hs-tick">{k}<b>{v}</b></span>' for k, v in ticks) + '</div>'
     '<div class="hs-hero"><h1>Why customers don\'t book again</h1>'
     f'<p>An AI discovery engine over <b>{raw_total:,}</b> public reviews, complaints, comments and company filings about '
