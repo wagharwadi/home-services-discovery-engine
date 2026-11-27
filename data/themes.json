@@ -1,0 +1,243 @@
+{
+  "proposed_by": "gemini:gemini-3.5-flash",
+  "based_on_signals": 553,
+  "themes": [
+    {
+      "id": "off_platform_bypass",
+      "name": "Off-Platform Direct Hiring & Pro Bypass",
+      "definition": "Customers contact or get solicited by service professionals directly to book work off-platform, bypassing UC for repeat jobs.",
+      "node": "W",
+      "went_wrong": false,
+      "controllability": 3,
+      "controllability_reason": "Customer app can offer direct pro rebooking controls, easy repeat scheduling, and digital warranty incentives that make booking on-app safer and more convenient than cash off-platform.",
+      "example_signals": [
+        "Direct contact number of the cleaner",
+        "Technician asking to assign job out of the app for extra money / Free warranty repair without off-app payment"
+      ]
+    },
+    {
+      "id": "too_small_job_minimums",
+      "name": "Small jobs don't seem worth booking",
+      "definition": "Customers skip UC for small single tasks because minimum cart thresholds or high visit fees make minor bookings unviable.",
+      "node": "W",
+      "went_wrong": false,
+      "controllability": 2,
+      "controllability_reason": "Customer app can offer multi-job batching, micro-task add-ons, or express single-item checkout flows without altering base pricing rules.",
+      "example_signals": [
+        "Allow booking for a single service under 1k.",
+        "Lower minimum cart value for individual appliance cleaning"
+      ],
+      "review_changes": [
+        "renamed from 'High Minimum Cart Value & Small Job Friction'; controllability 3 -> 2: lowering the minimum cart is pricing (banned), non-price fixes exist"
+      ]
+    },
+    {
+      "id": "category_unawareness_discovery",
+      "name": "Can't find a service UC offers",
+      "definition": "Customers do not realize UC offers specific services or struggle to discover available service categories within the app UI.",
+      "node": "C",
+      "went_wrong": false,
+      "controllability": 3,
+      "controllability_reason": "Improving in-app search, dynamic home screen discovery, smart onboarding, and contextual banners directly resolves awareness gaps.",
+      "example_signals": [
+        "Plumber services option and useful help section",
+        "Finding women's haircut option in the app"
+      ],
+      "review_changes": [
+        "renamed from 'Category & Service Unawareness'; requests for services UC doesn't offer moved to 'Service or location not available' (rule in step5_themes.py)"
+      ]
+    },
+    {
+      "id": "lack_of_recurring_reminders",
+      "name": "Missing Periodic Maintenance & Rebooking Reminders",
+      "definition": "Customers naturally forget when periodic home maintenance or personal care services are due again within 90 days.",
+      "node": "C",
+      "went_wrong": false,
+      "controllability": 3,
+      "controllability_reason": "Automated push notifications, calendar syncing, and automated service cycle reminders can trigger return demand on customer devices.",
+      "example_signals": [
+        "Reminder call from the company / A reminder call for follow-up service",
+        "Vigilant after-service feedback collection / Better feedback and follow-up after service"
+      ],
+      "review_changes": [
+        "node N -> C: the need exists (service due), the gap is UC not coming to mind"
+      ]
+    },
+    {
+      "id": "pro_rebooking_preference",
+      "name": "Inability to Rebook Preferred Professionals",
+      "definition": "Customers want to retain the same trusted professional for subsequent visits but are forced to take randomly reallocated pros.",
+      "node": "W",
+      "went_wrong": false,
+      "controllability": 3,
+      "controllability_reason": "Customer app UI can feature a 'Favorite Pro' selection and availability schedule directly into the rebooking flow.",
+      "example_signals": [
+        "Option to retain the same trusted professional instead of random reallocations / Consistent cleaner who understands the job",
+        "Ability to rebook the same professional"
+      ]
+    },
+    {
+      "id": "post_service_durability_warranty",
+      "name": "Post-Service Failures & Warranty Friction",
+      "definition": "Service results degrade quickly after job completion (e.g., recurring gas leaks, fading hair color) or warranty claims are cumbersome.",
+      "node": "F",
+      "went_wrong": true,
+      "controllability": 3,
+      "controllability_reason": "Customer app can offer seamless self-serve 1-click warranty claims and proactive post-service health-check prompts.",
+      "example_signals": [
+        "AC gas to last without leaking",
+        "Honoring the 90-day warranty without forcing fresh paid bookings / Free warranty repair within the 90 days warranty period"
+      ]
+    },
+    {
+      "id": "service_quality_execution_failures",
+      "name": "Poor Job Execution & Skill Gaps",
+      "definition": "Professionals fail to deliver clean results, lack proper equipment, or fail to follow promised service checklists.",
+      "node": "F",
+      "went_wrong": true,
+      "controllability": 2,
+      "controllability_reason": "Product can show visual checklist verification and detailed pro equipment audits, though physical work quality ultimately depends on pro execution.",
+      "example_signals": [
+        "Quality work / Perfect work instead of nice talks",
+        "Complete removal of floor tile stains as advertised"
+      ]
+    },
+    {
+      "id": "no_show_rescheduling_delays",
+      "name": "No-Shows, Delays, & Unwanted Rescheduling",
+      "definition": "Bookings get unilaterally cancelled, delayed, or repeatedly rescheduled by providers, frustrating customer schedules.",
+      "node": "F",
+      "went_wrong": true,
+      "controllability": 2,
+      "controllability_reason": "App can feature live pro location tracking, precise time slot guarantees, and instant auto-reassignment tools.",
+      "example_signals": [
+        "Scheduled bookings not getting cancelled",
+        "Timely service without last-minute rescheduling"
+      ]
+    },
+    {
+      "id": "upselling_hidden_charges_billing",
+      "name": "Surprise Charges & On-Site Price Escalation",
+      "definition": "Customers face unexpected platform fees, undisclosed spare part costs, or pushy upselling after booking.",
+      "node": "F",
+      "went_wrong": true,
+      "controllability": 2,
+      "controllability_reason": "App can mandate itemized pre-booking rate cards, digital spare part price checks, and lock final bills prior to job start.",
+      "example_signals": [
+        "Transparent pricing without hidden fees and supportive customer care",
+        "No extra platform fee on invoices"
+      ],
+      "review_changes": [
+        "node W -> F: happens inside the booking; controllability 3 -> 2: on-site add-ons depend on pro behaviour (managing pros is banned)"
+      ]
+    },
+    {
+      "id": "support_and_refund_friction",
+      "name": "Inaccessible Customer Support & Escalation Bottlenecks",
+      "definition": "Customers struggle to reach human support agents, resolve grievances, or get timely refunds when things go wrong.",
+      "node": "F",
+      "went_wrong": true,
+      "controllability": 3,
+      "controllability_reason": "App can provide direct call-back requests, live chat escalation pathways, and real-time refund status tracking.",
+      "example_signals": [
+        "Human customer support agents instead of bots / Human customer support for issue resolution",
+        "Response and follow-up from customer support / Customer support getting back with a resolution."
+      ]
+    },
+    {
+      "id": "price_competitiveness_vs_alternatives",
+      "name": "High Perceived Costs vs Local Alternatives",
+      "definition": "Customers churn to local unorganized providers or DIY because UC base service rates and taxes are perceived as too expensive.",
+      "node": "W",
+      "went_wrong": true,
+      "controllability": 1,
+      "controllability_reason": "App UI can highlight clear value breakdowns, inclusive pricing callouts, and comparisons against local market standards without altering base pricing.",
+      "example_signals": [
+        "Lower pricing",
+        "Affordable pricing for middle-class households"
+      ],
+      "review_changes": [
+        "controllability 2 -> 1: its examples ask for lower prices, and pricing changes are banned"
+      ]
+    },
+    {
+      "id": "safety_damage_misconduct",
+      "name": "Property Damage, Safety Concerns & Misconduct",
+      "definition": "Customers experience damaged appliances, unsafe behavior, lack of hygiene/PPE, or forced rating pressure by pros.",
+      "node": "F",
+      "went_wrong": true,
+      "controllability": 2,
+      "controllability_reason": "App can introduce post-service private feedback windows away from the pro, clear SOS/safety reporting buttons, and instant property damage claim forms.",
+      "example_signals": [
+        "Proper laptop repair with intact components",
+        "Safe service without account compromise or fraudulent penalty charges."
+      ],
+      "review_changes": [
+        "controllability 3 -> 2: misconduct is about managing pros (banned); reporting tools only partly fix it"
+      ]
+    },
+    {
+      "id": "app_ux_and_booking_friction",
+      "name": "App Navigation, Payment & Map Technical Friction",
+      "definition": "Technical bugs in map pin placement, payment gateway failures, invoice downloads, or complicated app navigation hinder booking.",
+      "node": "F",
+      "went_wrong": true,
+      "controllability": 3,
+      "controllability_reason": "Fully solvable by engineering and UX improvements to payment integrations, map SDKs, and checkout flows.",
+      "example_signals": [
+        "Fast location pointing and glitch-free app",
+        "Option to provide an alternate phone number"
+      ],
+      "review_changes": [
+        "node W -> F: stops a booking completing"
+      ]
+    },
+    {
+      "id": "unsupported_location_or_service_gap",
+      "name": "Service or location not available",
+      "definition": "Customers want a service, option or city UC does not offer, so that need goes elsewhere.",
+      "node": "C",
+      "went_wrong": false,
+      "controllability": 1,
+      "controllability_reason": "Customer app can offer 'Notify Me When Available' feature requests and location expansion interest forms to capture latent demand.",
+      "example_signals": [
+        "Services in Bidadi",
+        "Laser treatment or hydraderma facial in Chennai"
+      ],
+      "review_changes": [
+        "node N -> C (service not offered sits under C); controllability 3 -> 1: new cities/services are supply, not a customer-side feature",
+        "renamed from 'Location & Specialized Service Availability Gaps' and now also holds requests for services UC doesn't offer (moved out of 'Category & Service Unawareness' by rule)"
+      ]
+    },
+    {
+      "id": "positive_service_delight",
+      "name": "High Satisfaction & Consistent Service Value",
+      "definition": "Customers experience exceptional quality, great value, and durable repairs that directly drive organic repeat bookings.",
+      "node": "+",
+      "went_wrong": false,
+      "controllability": 3,
+      "controllability_reason": "Customer app can prompt instant rebooking loops, positive referral triggers, and express re-orders based on past high-rated visits.",
+      "example_signals": [
+        "Consistently high value for money across all services",
+        "Long-lasting repair"
+      ]
+    },
+    {
+      "id": "other",
+      "name": "Other Edge Cases & Leftover Feedback",
+      "definition": "Miscellaneous operational feedback, partner operational edge cases, language preferences, and uncategorized user comments.",
+      "node": "X",
+      "went_wrong": false,
+      "controllability": 2,
+      "controllability_reason": "App feature customization like language filters can help partially, but operational items require broader ecosystem management.",
+      "example_signals": [
+        "Telugu speaking professionals",
+        "More travel time for experts between bookings"
+      ],
+      "review_changes": [
+        "node C -> X: leftovers are not part of the metric tree and are not ranked"
+      ]
+    }
+  ],
+  "reviewed_by": "human review, 27 Nov 2026 (accepted all suggested changes in step5_theme_review.md)"
+}

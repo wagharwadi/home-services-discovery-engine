@@ -1,0 +1,28 @@
+# secrets
+.env
+.streamlit/secrets.toml
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# raw data may contain usernames; keep it local
+data/raw/*
+# ...except the app-level star counts the dashboard needs for the bias correction (no reviews, no usernames)
+!data/raw/play_store_meta.json
+data/logs/
+
+# primary research: personal stories, keep out of the public repo
+interview_answers/
+survey_answers/
+user_test_answers/
+golden_set_labels/
+
+# local tool config
+.claude/
+
+# the brief and filings are large PDFs; link to them instead
+sources/
+*.jpeg
+southindiantopfellowdusribar.pdf

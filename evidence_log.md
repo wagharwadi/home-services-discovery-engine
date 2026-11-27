@@ -1,0 +1,167 @@
+# AI Evidence Log: Urban Company 90-Day Rebook Rate
+
+*Educational student project. No customer personal data was kept.*
+
+## 1. Overview
+- **Business goal:** raise the share of customers who complete another booking within 90 days of a completed core-category booking (the anchor booking). InstaHelp, redos, warranty claims and refunded bookings are excluded.
+- **Discovery Engine:** *(link after step 6)*
+- **MVP:** *(link after step 9)*
+- **Stack:** Python · Gemini API (Groq as backup) · `google-play-scraper` · Apple review feed · YouTube Data API v3 · Streamlit
+
+## 2. Sources and volume analysed
+Collected on 26 Nov 2026. **19,343 raw items → 11,687 relevant.** The full table is in `step3_data_summary.md` and `data/source_counts.csv`.
+
+| Source | Raw | Relevant | Notes |
+|---|---|---|---|
+| Play Store (UC app), 3,000 per star rating | 15,000 | 9,591 | Sampled evenly by star; to be reweighted to the real mix (86% 5★) |
+| App Store (UC app) | 985 | 848 | |
+| consumercomplaints.in | 168 | 167 | Every complaint the site lists; addresses and names never saved |
+| YouTube comments, 24 UC customer-side videos | 1,553 | 391 | Investor and partner-job comments removed |
+| YouTube comments, 18 general home-service videos (not UC) | 1,194 | 256 | "What people use instead" lens |
+| Other apps' reviews mentioning UC (Snabbit, NoBroker ×2, Sulekha, Justdial) | 125 | 122 | Switchers and comparers |
+| UC shareholder letters and earnings calls (5) | 318 | 312 | Company's own view |
+
+**Not used, and why:**
+- **Reddit:** blocked without a login, and `robots.txt` forbids it; no API app was set up.
+- **Trustpilot and Quora:** `robots.txt` forbids them.
+- **National Consumer Helpline dashboard:** needs a login.
+- **Voxya:** JavaScript-only pages, about 80 items.
+- **X / Instagram:** no free API.
+- **UC's own website reviews:** curated by UC, and we avoid collecting from UC itself.
+
+## 3. Pipeline and prompts
+| Stage | Script | What it does | Checks |
+|---|---|---|---|
+| 1. Collect | `collect/*.py` | Public posts only, `robots.txt` checked first; Play reviews sampled evenly by star (3,000 per star) | The real star mix is saved for reweighting (`play_store_meta.json`) |
+| 2. Clean | `clean_filter.py` | Removes phone numbers, emails and names after "my name is"; dedupes; drops items under 30 characters or 6 words; filters each source to customer-side posts | 19,343 → 11,687 items; counts per source in `source_counts.csv` |
+| 3. Tag | `step5_extract.py` (prompt `extract_v1`) | AI tags every customer item with 10 fixed fields from `taxonomy.py`, plus a secondary reason, the market, the expectation after the job, the unmet need and a supporting quote. Batches of 25, temperature 0 | Each value must be from the allowed list, otherwise it becomes unknown or other and is logged. Each quote is checked word for word against the original text. The 24 golden items are held out |
+| 4. Golden check | `golden_agreement.py` | Compares the AI's tags with the hand labels field by field, plus main reason at metric-tree level | Run only after the hand labels are saved |
+| 5. Themes | `step5_themes.py` | The AI proposes 12–16 themes from a sample stratified by reason; **a human reviews and edits them**; then every item is assigned to a theme | *(after tagging)* |
+| 6. Analyse | `step5_analyze.py` | Reason shares raw vs reweighted to the real star mix vs other sources; came back vs left; alternatives; splits by category, city, household and channel; opportunity score | *(after tagging)* |
+
+**Model:** Gemini `gemini-3.5-flash-lite` for tagging (one model for the whole dataset; see the decision log), Gemini `gemini-3.5-flash` for theme proposals. Groq `gpt-oss-120b` is a backup only, and it is switched off for tagging runs.
+
+**Prompt rules that came from checking the output** (see §5): `service_not_offered` is separate from `category_unaware`; competitor-app reviews are tagged only for what they say about UC; `need_trigger` is filled only when the text says why or when; quotes must not be translated or corrected.
+
+## 4. Golden set (hand-labelled)
+**How the 24 items were picked:**
+- Keyword rules only, with a fixed random seed and **no AI** (`make_golden_set.py`), so the set is independent of the engine.
+- Spread across sources: Play 10, App Store 4, complaints 3, YouTube (UC) 3, YouTube (general) 2, competitor apps 2.
+- Spread across star ratings: 1★ ×7, 2★ ×3, 3★ ×1, 4★ ×1, 5★ ×4, plus unrated items from the other sources.
+- Buckets aimed at our hypotheses: same pro off the app, local or referral alternatives, stopped or switched, regular users, after-the-job warranty or redo, price vs others, urgent breakdowns, "happy but…".
+- Hard cases: 2 Hinglish comments (one from a UC worker, one from an investor) and 2 likely off-topic items.
+
+**Labels:** 10 fields from `taxonomy.py`, filled **by hand** in `data/golden_set.xlsx` before the engine runs.
+*(agreement results after step 5)*
+
+## 5. Where I rejected or corrected AI output
+**#1: Test batch before the full run (26 Nov, prompt `extract_v1` draft).** One mixed batch of 25 items from all 6 customer sources, read line by line. Three kinds of wrong tags were rejected and the prompt and label list were fixed before tagging anything for real:
+
+| AI output | Why it was wrong | Fix |
+|---|---|---|
+| *"Urban company should also provide nail art with manicure"* → `category_unaware` | That label means not knowing about a service UC *does* offer. This person is asking for one it doesn't | New reason code `service_not_offered` (an assortment gap); the prompt now separates the two |
+| *"…it turned out to be another UrbanClap"* (a NoBroker review) → `trust_quality_convenience` (praise for UC) | It uses UC's name as an insult; it isn't praise | Competitor-review rule: tag only what's said about UC, and a passing mention = `other` |
+| A full-house cleaning complaint → `need_trigger = planned_routine` | The text never says why or when they booked; the AI guessed from the service type | Rule: `need_trigger` only if the text says why or when |
+
+Re-test on the same 25 items: all three fixed. The label list changed **before** any hand-labelling had started, and the golden sheet was rebuilt with the same 24 items.
+
+**#2: Spot check after the full run (27 Nov): "came back" and "won't return" were guessed, not read.** A random 24 items, then targeted samples:
+- Only **34%** of the 713 items tagged *came back / regular* had any wording like "again", "regularly" or "for years". Examples: *"Very good Work by Urban Company"* was tagged *came back*, and one item that says *"for the first time"* was tagged *regular*.
+- *Won't return* was given to almost any complaint (3,130 items), even when the person never says they'll stop using UC.
+- *Need trigger* was guessed in about 5 of 12 sampled items, despite the prompt rule (*"visiting charges more for small work"* → *something broke*).
+- Left alone, "people who came back vs people who left" would have been just praise vs complaints.
+
+**Fix:** a second, stricter pass (`step5_verify.py`, prompt `verify_v1`) on all 4,962 items with a non-unknown return or trigger tag.
+- The AI must copy the exact words that show the signal, and the tag reverts to *unknown* if those words aren't in the text.
+- The first draft of this check was itself too strict: it missed *"consistent almost every single time"* and *"booked almost 20 instahelp appointments"*. Examples were added to the prompt and the test batch re-run before the full pass.
+
+| | First pass | After the evidence check |
+|---|---|---|
+| Won't return | 3,130 | **768** |
+| Came back / regular | 713 | **582** (216 of them were first tagged *won't return*: regular customers who complain, e.g. *"am using since 1 year"*) |
+| Switched away | 225 | 217 |
+| Need trigger stated | 1,486 | **668** |
+
+The first-pass values stay on every record (`return_signal_v1`, `need_trigger_v1`), and the golden items go through the same two passes.
+
+**#3: Human review of the AI's themes (27 Nov).** Gemini 3.5 Flash proposed 16 themes from 553 signals, sampled evenly across reasons (untouched copy: `data/themes_ai_v1.json`). Each theme was checked against the brief's bans and the metric tree, and **8 of 16 were changed** before any item was assigned (reasons are stored on each theme in `data/themes.json`):
+
+| AI proposed | Changed to | Why |
+|---|---|---|
+| Price vs local alternatives: controllability 2 | **1** | Its examples ask for lower prices, and pricing changes are banned |
+| "High Minimum Cart Value & Small Job Friction": controllability 3 | **"Small jobs don't seem worth booking"**: 2 | Lowering the minimum cart is pricing. Non-price fixes exist |
+| Maintenance reminders: node N | **C** | The need already exists. The gap is UC not coming to mind |
+| Location & service gaps: N, controllability 3 | **C, 1** | New cities or services are supply, not a customer-side feature |
+| Surprise charges: W, controllability 3 | **F, 2** | Happens inside the booking. On-site add-ons depend on how pros behave (managing pros is banned) |
+| App and booking friction: W | **F** | It stops a booking from completing |
+| Damage, safety & misconduct: controllability 3 | **2** | Misconduct is about managing pros. Reporting tools only partly fix it |
+| Other: node C | **X** (not ranked) | Leftovers aren't part of the metric tree |
+
+**Pattern:** the AI rated almost everything "controllability 3", including fixes the brief bans. This is why the human review step exists.
+
+**#4: Theme assignment didn't match the theme's definition (27 Nov).** After assignment, "Category & Service Unawareness" held 222 items, but only 9 were tagged *didn't know UC offers it*. A read of 14 random items showed most were **requests for services UC doesn't offer** (*"Just of we can have a cook"*, *"Laser hair removal eyebrow option nahi hai"*, *"Add a service for just floor cleaning"*). The theme's definition is about **not finding** a service UC does offer.
+- **Fix:** a written rule (`RULES` in `step5_themes.py`) moved the 153 items tagged *service not offered* to "Service or location not available" (controllability 1). The unawareness theme was renamed "Can't find a service UC offers" (69 items).
+- **Open question for the interviews:** some "please add" requests name services UC seems to list already (*"There is no option for Geyser repair"*, *"not able to see fan repair"*). If so, discoverability is a bigger problem than public data shows.
+
+## 6. Key findings
+*From the Discovery Engine (27 Nov). These are hypotheses for the interviews (step 7) to confirm, nuance or contradict.*
+
+Based on 9,961 core-category items from 6 public sources, tagged by one model, with 99.1% of quotes verified.
+
+1. **Public posts exaggerate failure.** Praise is 15% of our star-balanced Play sample, but **84%** once weighted back to UC's real rating mix (86% of 2.1M ratings are 5★).
+2. **A bad experience doesn't separate people who come back from people who leave.** Returners report the same failures almost as often: quality 26% vs 29%, no-shows 16% vs 19% (n = 505 came back, 872 left or switched). The clearer gaps are **refunds and support** (7.5% vs 14.7%) and **surprise charges** (6.7% vs 11.7%). And 216 people who complain say they've used UC for months or years.
+3. **Leaving when nothing went wrong is almost invisible in public data.** Only 107 of 872 leavers (12%) give a reason that isn't a failure. This is the brief's second bias: people who quietly don't come back don't post.
+4. **Five opportunities fit the brief** (nothing went wrong, fixable from the customer side), all small in public data:
+
+   | Opportunity | Items |
+   |---|---|
+   | Can't rebook my preferred professional | 83 |
+   | Can't find a service UC offers | 69 |
+   | Small jobs don't seem worth booking | 96 |
+   | Hiring the same pro off the app | 36 |
+   | No reminder when a service is due | 6 |
+
+   Nine bigger themes are service failures or need banned fixes. They're shown as context, not candidates.
+5. **Public data can't compare city, household or channel.** Posts state them only 3.6%, 1.5% and 1.0% of the time. Groups under 30 items aren't compared. The screener asks all three directly.
+
+## 7. AI discovery vs primary research
+*(step 7)*
+
+## 8. MVP evaluation
+*(step 9)*
+
+## 9. Decision log (dated)
+- **26 Nov:**
+  - Read the brief and wrote the rules checklist.
+  - Noted that the monthly cohort includes **existing customers, not just first-timers** ("first completed booking *in that month*"). So the rate is a mix, and the headroom is first-timers and occasional users.
+- **26 Nov:**
+  - Drafted the metric tree: Need comes up → UC comes to mind → UC wins over alternatives → booking completes.
+  - Drafted 9 hypotheses (H1–H9), none of them "bad experience" or "needs an offer".
+- **26 Nov:**
+  - Checked each candidate source's `robots.txt` before collecting; skipped Trustpilot, Quora and Reddit-without-API.
+  - Sampled Play reviews **evenly by star** so complaints and praise are both covered, keeping the real rating mix for reweighting (the brief's first bias).
+- **26 Nov:**
+  - Added two lenses for the brief's second bias (people who never come back leave no trace): YouTube comments on home-service videos that aren't about UC, and other apps' reviews mentioning UC.
+- **26 Nov:**
+  - The cleaning script's name-masking rule was too broad ("I am very happy" became "I am [NAME]" in 1,184 items, destroying content).
+  - Narrowed it to names after "my name is" / "myself"; 3 items are masked now.
+- **26 Nov:**
+  - Golden set of 24 picked by keyword rules (no AI).
+  - The labeller asked to label later, so the AI tagging started first. To keep the test fair, **the 24 golden items were held out of the run**. The AI tags them only after the hand labels are saved, with the same prompt version. So no AI answer for them existed while labelling.
+- **26 Nov:**
+  - Full tagging run: Gemini `gemini-3.5-flash-lite` (Groq `gpt-oss-120b` as backup), batches of 25, 3 parallel workers.
+  - About 11,350 customer items; UC filings are kept apart as the company's voice.
+- **26 Nov:**
+  - Hit Gemini's free-tier limit (**500 requests per day per model**) after about 8,750 items.
+  - The Groq backup refused large batches (per-minute token limit).
+  - The untagged remainder is mostly 5★ Play reviews and YouTube comments, so analysing now would skew the bias lens.
+  - **Paused** and resumed after the daily reset, keeping one model for the whole dataset instead of mixing in a second one for about 2,600 items.
+  - The 359 items the Groq backup had already tagged were set aside (kept in `data/logs/groq_tagged_backup.jsonl`) to be re-tagged on Gemini. The backup is now switched off for tagging (`LLM_NO_BACKUP=1`), so a quota error stops the run instead of quietly changing model.
+- **27 Nov:**
+  - **InstaHelp kept out of the findings.** 815 relevant items are about InstaHelp, and the metric counts only core-category bookings, so those items are left out of every number and the ranking. They stay searchable in "Ask the data".
+  - **Coverage check on 7,473 core items:** public posts state the category 92% of the time, but the city only 3.6%, the household 1.4% and how they found UC 1.2%. So the brief's city, household and channel comparison can't rest on public data alone.
+  - Response: segments are compared only where a group has **30 or more items**, and smaller groups are listed with their n rather than charted. Each segment table also shows its share of 1–2★ reviews, so a complaint-heavy group isn't mistaken for a real difference. The interview screener (which asks city, household, how they found UC and whether they came back within ~3 months) is used as a mini-survey to fill the gap, kept separate from public data.
+  - **Hosting:** the engine goes on Streamlit Community Cloud, separate from the Groww app on Render (both can't fit in Render's free 750 hours a month). Community Cloud sleeps an app after 12 hours without visits, so a GitHub Actions job opens it in a headless browser every 4 hours. The hosted app installs only what the dashboard needs, and a fresh install was tested end to end before deploying.
+  - The overnight wait-then-tag run stopped when the laptop slept (nothing was tagged or lost). It was restarted and now asks Windows not to idle-sleep while it waits.
+  - **Tagging finished** at 20:06 after the daily reset: all 11,351 customer items on one model (Gemini `gemini-3.5-flash-lite`, prompt `extract_v1`); 99.1% of quotes are found word for word. Background waits don't survive between turns in this app, so the run was done in foreground rounds.
+  - Spot check found guessed return and trigger tags; corrected with an evidence-required second pass (§5 #2). The returners vs leavers comparison is now built only on what people actually said.

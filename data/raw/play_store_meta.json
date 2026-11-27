@@ -1,0 +1,41 @@
+{
+  "app": "com.urbanclap.urbanclap",
+  "title": "Urban Company: Home Services",
+  "score": 4.7572603,
+  "ratings": 2149298,
+  "reviews": 221401,
+  "histogram": [
+    61560,
+    8666,
+    24096,
+    201277,
+    1853693
+  ],
+  "per_star_target": 3000,
+  "collected_on": "2026-11-26",
+  "star_1": {
+    "fetched": 3000,
+    "kept": 3000,
+    "date_span": "2026-07-19 to 2026-11-25"
+  },
+  "star_2": {
+    "fetched": 3000,
+    "kept": 3000,
+    "date_span": "2022-03-03 to 2026-11-25"
+  },
+  "star_3": {
+    "fetched": 3000,
+    "kept": 3000,
+    "date_span": "2022-05-01 to 2026-11-25"
+  },
+  "star_4": {
+    "fetched": 3000,
+    "kept": 3000,
+    "date_span": "2024-05-13 to 2026-11-25"
+  },
+  "star_5": {
+    "fetched": 3000,
+    "kept": 3000,
+    "date_span": "2026-08-31 to 2026-11-25"
+  }
+}

@@ -1,0 +1,9 @@
+# Everything for the local pipeline: collection, cleaning, tagging, themes, analysis, golden set.
+-r requirements.txt
+openpyxl==3.1.5
+tabulate
+httpx==0.28.1
+google-play-scraper==1.2.7
+google-api-python-client==2.201.0
+requests==2.34.2
+pymupdf

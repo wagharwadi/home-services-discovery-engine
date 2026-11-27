@@ -1,0 +1,8 @@
+field,known_items,known_%,play_store_%,app_store_%,consumercomplaints_%,youtube_uc_%,youtube_general_%,competitor_apps_%
+category,9078,91.1,90.3,94.9,98.7,99.3,100.0,100.0
+city_tier,356,3.6,2.8,3.3,42.0,5.2,5.9,5.0
+household,148,1.5,0.9,4.5,7.0,6.6,1.5,10.0
+acquisition,104,1.0,1.0,1.9,3.2,0.0,1.5,2.5
+need_trigger,636,6.4,4.8,20.6,22.9,4.2,7.4,10.0
+alternative,960,9.6,7.6,17.7,8.9,32.2,33.8,100.0
+return_signal,1557,15.6,13.8,37.0,17.2,10.5,11.8,37.5
