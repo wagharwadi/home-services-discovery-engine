@@ -4,6 +4,7 @@ Run locally:  streamlit run streamlit_app.py
 Cloud: set GEMINI_API_KEY, GROQ_API_KEY, GEMINI_MODEL, GEMINI_QUALITY_MODEL, GROQ_MODEL as secrets / env vars.
 Works at every stage: panels that need themes or the golden-set comparison say so until those files exist.
 """
+import base64
 import datetime
 import html
 import json
@@ -74,7 +75,10 @@ header[data-testid="stHeader"]{background:transparent;height:0}
   letter-spacing:-.035em;margin:10px 0 12px !important;padding:0 !important}
 .hs-hero p{max-width:780px;margin:0 auto !important;color:var(--muted);font-size:17px;line-height:1.6}
 .hs-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.hs-pill{border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;border:1px solid var(--line);color:var(--ink)}
+.hs-pill{border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;border:1px solid var(--line);color:var(--ink);
+  display:inline-flex;align-items:center}
+.hs-pill.case{padding:7px 16px}
+.hs-logo{height:26px;width:auto;display:block}
 .hs-pill .l{color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
 .hs-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:8px 0 6px}
 .hs-card{border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;background:#fff}
@@ -407,6 +411,9 @@ ticks = [("RAW ITEMS", f"{raw_total:,}"), ("RELEVANT AFTER CLEANING", f"{len(ite
          ("AI-TAGGED", f"{len(tagged):,}" + ("" if pct_done > 99 else f" ({pct_done:.0f}%)")),
          ("SOURCES", "7"), ("THEMES", str(len(themes["themes"])) if themes else "pending"),
          ("QUOTES VERIFIED", f"{rel.quote_ok.mean() * 100:.0f}%" if len(rel) else "-")]
+logo_f = ROOT / "assets" / "case_logo.png"   # names the company being studied; the app's own mark stays the house icon
+case_html = (f'<img class="hs-logo" alt="Urban Company" src="data:image/png;base64,{base64.b64encode(logo_f.read_bytes()).decode()}">'
+             if logo_f.exists() else "Urban Company")
 house = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5BD3" stroke-width="2.2" stroke-linecap="round" '
          'stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>')
 st.markdown(
@@ -417,7 +424,7 @@ st.markdown(
     f'<p>An AI discovery engine over <b>{raw_total:,}</b> public reviews, complaints, comments and company filings about '
     'booking home services in India. It finds, quantifies and compares what separates customers who book another service '
     'within 90 days from those who don\'t, and corrects for who tends to post.</p>'
-    '<div class="hs-pills"><span class="hs-pill"><span class="l">Case</span>Urban Company</span>'
+    f'<div class="hs-pills"><span class="hs-pill case"><span class="l">Case</span>{case_html}</span>'
     '<span class="hs-pill"><span class="l">Metric</span>Another booking within 90 days</span>'
     '<span class="hs-pill"><span class="l">Lens</span>Even when nothing went wrong</span></div></div>',
     unsafe_allow_html=True)
