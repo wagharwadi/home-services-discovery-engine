@@ -20,4 +20,4 @@ jobs:
       - run: pip install playwright==1.49.1 && python -m playwright install --with-deps chromium
       - run: python .github/keep_awake.py
         env:
-          APP_URL: ""          # the app's https://….streamlit.app link, filled in once it's deployed
+          APP_URL: "https://home-services-discovery.streamlit.app/"

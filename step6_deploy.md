@@ -1,5 +1,7 @@
 # Step 6: putting the Discovery Engine online
 
+**Done 28 Nov:** live at https://home-services-discovery.streamlit.app/?embed=true (use this link: the plain one shows the owner's GitHub badge). Repo: private, branch `master`. Secrets: `GEMINI_API_KEY` only; Groq can be added later under the app's Settings → Secrets.
+
 **Host:** Streamlit Community Cloud (free). Decided 27 Nov: the Groww app keeps its Render hours, so UC goes on a separate host.
 
 **Do this only after** tagging is finished, the themes are reviewed and `engine_data.py` has been re-run, so the first public version is the real one.

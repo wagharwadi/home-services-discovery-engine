@@ -4,7 +4,7 @@
 
 ## 1. Overview
 - **Business goal:** raise the share of customers who complete another booking within 90 days of a completed core-category booking (the anchor booking). InstaHelp, redos, warranty claims and refunded bookings are excluded.
-- **Discovery Engine:** *(link after step 6)*
+- **Discovery Engine:** https://home-services-discovery.streamlit.app/?embed=true
 - **MVP:** *(link after step 9)*
 - **Stack:** Python · Gemini API (Groq as backup) · `google-play-scraper` · Apple review feed · YouTube Data API v3 · Streamlit
 
@@ -165,3 +165,8 @@ Based on 9,961 core-category items from 6 public sources, tagged by one model, w
   - The overnight wait-then-tag run stopped when the laptop slept (nothing was tagged or lost). It was restarted and now asks Windows not to idle-sleep while it waits.
   - **Tagging finished** at 20:06 after the daily reset: all 11,351 customer items on one model (Gemini `gemini-3.5-flash-lite`, prompt `extract_v1`); 99.1% of quotes are found word for word. Background waits don't survive between turns in this app, so the run was done in foreground rounds.
   - Spot check found guessed return and trigger tags; corrected with an evidence-required second pass (§5 #2). The returners vs leavers comparison is now built only on what people actually said.
+- **28 Nov:**
+  - **Discovery Engine online** on Streamlit Community Cloud (Python 3.13). The code sits in a private GitHub repo; the app itself is public.
+  - Before the first push, all 51 files were scanned for API keys, names, emails and phone numbers (none found), and the app was run from a clean copy with no API keys (all 4 tabs, every split, no errors).
+  - The host's plain link shows a badge with the owner's GitHub profile. The `?embed=true` link hides it, so that is the link used in the deck and in this log (keeps the Fellow's name off the submission).
+  - Live check: "Ask the data" answered a test question from 28 matching comments with every citation and all 3 quotes verified (2 Gemini calls).
