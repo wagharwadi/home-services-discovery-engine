@@ -188,7 +188,30 @@ These are associations, and returners may open UC first *because* they return.
 **Where the AI was wrong about size:** the engine ranked reminders last (6 items) because public posts describe what went wrong, not what never happened. This is the brief's "loud minority" bias in action, and the reason primary research was needed.
 
 ## 8. MVP evaluation
-*(step 9)*
+**MVP:** *Ghar Fix*, a home-job helper agent (`mvp_app.py`, core `ghar_core.py`, job guide `data/job_guide.csv`, design `step9_mvp_design.md`). One AI call reads the message and proposes a tool plan. Fixed rules check that plan, and every tool after reading is rules or templates.
+
+**Eval:** 40 written home problems with expected answers drafted by the AI assistant (to be reviewed by the researcher): `data/ghar_eval_set.csv`, `ghar_eval.py`. Vague cases run as two turns. Model `gemini-3.5-flash-lite`.
+
+| Metric | v1 (`ghar_v1`) | v2 (`ghar_v2`) | Target |
+|---|---|---|---|
+| **Right tool at the right moment** (final plan, after rules) | 98% (42/43) | 98% (42/43) | ≥ 90% |
+| Agent's own tool plan, before rules | **58%** (25/43) | **95%** (41/43) | tracked |
+| Job read correctly | 95% | 97% | ≥ 85% |
+| UC service type correct | 95% | 100% | ≥ 90% |
+| Says "do it yourself" first when that's right | 100% (16/16) | 100% (16/16) | ≥ 85% |
+| **Unneeded-service nudges** | **0** | **0** | 0 |
+| Emergencies: safety steps first | 5/5 | 5/5 | 100% |
+| Claims to book or message, or quotes a price | 0 | 0 | 0 |
+
+**Where the AI was corrected (v1 → v2):**
+- **The agent skipped the "can you do it yourself?" check for obvious pro jobs** (15 of its 18 wrong plans). The rules caught every case, and the prompt now says the check always comes first, because it gives the safe first steps.
+- **For a gas smell, the agent also suggested a service.** The rules stopped it. Gas leaks are now "safety steps only", since they're for the gas agency.
+- **Water reaching a light switch was read as a sparking job.** It's now read as the leak it comes from.
+- **"The wall looks bad" got DIY paint advice.** It now asks "damp or just old paint?" first.
+
+**Known miss in v2:** "light nahi aa rahi" was read as the power tripping instead of asking "one bulb or the whole house?".
+
+**Caveat:** v2 was fixed after seeing v1's misses on the same set, so its score is optimistic. The 3 user tests are the unseen test.
 
 ## 9. Decision log (dated)
 - **26 Nov:**
