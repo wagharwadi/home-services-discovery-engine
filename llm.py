@@ -89,7 +89,7 @@ def ask_json(prompt: str, system: str = None, quality: bool = False, temperature
         raise RuntimeError(f"Gemini failed and the backup is switched off: {last_err}")
     try:
         _pace()
-        return parse_json(_groq_call(prompt, system, temperature)), "groq:" + os.getenv("GROQ_MODEL", "")
+        return parse_json(_groq_call(prompt, system, temperature)), "groq:" + os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
     except Exception as e:
         raise RuntimeError(f"Both LLMs failed. Gemini: {last_err} | Groq: {e}") from e
 
