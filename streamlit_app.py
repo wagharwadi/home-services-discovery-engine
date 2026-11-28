@@ -112,8 +112,13 @@ st.markdown(CSS, unsafe_allow_html=True)
 
 
 # ------------------------------------------------------------------ data
+def data_version() -> tuple:
+    """Changes whenever a data file is added or updated, so the cache below refreshes after a push."""
+    return tuple(sorted((p.name, int(p.stat().st_mtime)) for p in DATA.glob("*.*") if p.suffix in (".csv", ".json")))
+
+
 @st.cache_data
-def load():
+def load(version: tuple = ()):  # noqa: ARG001  (only part of the cache key)
     items = pd.read_csv(DATA / "engine_items.csv", dtype=str, keep_default_na=False)
     for c in ["is_relevant", "quote_ok", "tagged", "core"]:
         items[c] = items[c].str.lower().eq("true")
@@ -128,7 +133,7 @@ def load():
     return items, counts, opp, gold, themes, meta
 
 
-items, counts, opp, gold, themes, meta = load()
+items, counts, opp, gold, themes, meta = load(data_version())
 cust = items[items.source != "uc_filings"]
 tagged = cust[cust.tagged]
 rel = tagged[tagged.is_relevant]                 # all relevant items: "Ask the data" searches these
