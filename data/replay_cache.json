@@ -1,0 +1,303 @@
+{
+ "P1|Kitchen tap is dripping": {
+  "outcome": "diy",
+  "job": "Dripping or leaking tap",
+  "service": "",
+  "first_step": "Close the small valve under the sink (or the main valve)",
+  "plan": [
+   "diy_check"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ "P1|Geyser is not heating, it's under warranty": {
+  "outcome": "diy",
+  "job": "Geyser not heating or leaking",
+  "service": "",
+  "first_step": "Check that the geyser switch is on and its light glows",
+  "plan": [
+   "diy_check"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ "P1|Cockroaches in the kitchen": {
+  "outcome": "diy",
+  "job": "Cockroaches",
+  "service": "",
+  "first_step": "Clean crumbs and grease, and don't leave dishes overnight",
+  "plan": [
+   "diy_check",
+   "due_date"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ "P1|Sofa needs cleaning": {
+  "outcome": "uc",
+  "job": "Sofa or carpet cleaning",
+  "service": "Cleaning & pest control",
+  "first_step": "Vacuum weekly",
+  "plan": [
+   "diy_check",
+   "match_uc_service",
+   "job_brief",
+   "due_date"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ "P2|Bathroom needs a deep clean before a flat inspection": {
+  "outcome": "uc",
+  "job": "Bathroom or kitchen deep clean",
+  "service": "Cleaning & pest control",
+  "first_step": "Vinegar and baking soda handle most stains",
+  "plan": [
+   "diy_check",
+   "match_uc_service",
+   "job_brief",
+   "due_date"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ "P2|Washing machine is making a loud noise, it's under warranty": {
+  "outcome": "diy",
+  "job": "Washing machine problem",
+  "service": "",
+  "first_step": "Unplug it",
+  "plan": [
+   "diy_check"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ "P2|Bathroom pipe is leaking": {
+  "outcome": "brand",
+  "job": "Leaking pipe or joint",
+  "service": "Electricians, plumbers & carpenters",
+  "first_step": "Turn off the main water valve",
+  "plan": [
+   "diy_check",
+   "match_uc_service",
+   "job_brief"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ "P2|Need threading and a haircut": {
+  "outcome": "uc",
+  "job": "Salon at home (women)",
+  "service": "Salon for women",
+  "first_step": "",
+  "plan": [
+   "diy_check",
+   "match_uc_service",
+   "job_brief",
+   "due_date"
+  ],
+  "provider": "gemini:gemini-3.5-flash-lite"
+ },
+ "P2|Sofa and curtains need cleaning": {
+  "outcome": "uc",
+  "job": "Sofa or carpet cleaning",
+  "service": "Cleaning & pest control",
+  "first_step": "Vacuum weekly",
+  "plan": [
+   "diy_check",
+   "match_uc_service",
+   "job_brief",
+   "due_date"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P2|AC needs a service": {
+  "outcome": "uc",
+  "job": "AC service (routine)",
+  "service": "AC & appliance repair",
+  "first_step": "Clean the filters every 2–3 weeks in summer",
+  "plan": [
+   "diy_check",
+   "match_uc_service",
+   "job_brief",
+   "due_date"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P3|Need a haircut": {
+  "outcome": "other",
+  "job": "Customer wants a haircut at home.",
+  "service": "",
+  "first_step": "Is the haircut for a man or a woman?",
+  "plan": [
+   "ask_one_question"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P3|Washing machine is not draining": {
+  "outcome": "diy",
+  "job": "Washing machine problem",
+  "service": "",
+  "first_step": "Unplug it",
+  "plan": [
+   "diy_check"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P3|Tap is leaking under the kitchen sink": {
+  "outcome": "diy",
+  "job": "Dripping or leaking tap",
+  "service": "",
+  "first_step": "Close the small valve under the sink (or the main valve)",
+  "plan": [
+   "diy_check"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P3|Fan regulator not working and the MCB keeps tripping": {
+  "outcome": "other",
+  "job": "Fan regulator not working and the MCB keeps tripping",
+  "service": "",
+  "first_step": "Is the fan the only device causing the MCB to trip?",
+  "plan": [
+   "ask_one_question"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P3|Geyser is not heating properly": {
+  "outcome": "diy",
+  "job": "Geyser not heating or leaking",
+  "service": "",
+  "first_step": "Check that the geyser switch is on and its light glows",
+  "plan": [
+   "diy_check"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P4|Bathroom door lock is jammed": {
+  "outcome": "diy",
+  "job": "Door lock jammed or stiff",
+  "service": "",
+  "first_step": "Spray a little lubricant (like WD-40) into the keyhole and work the key gently",
+  "plan": [
+   "diy_check"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P4|Switchboard is sparking": {
+  "outcome": "safety",
+  "job": "Sparking socket or burning smell from wiring",
+  "service": "Electricians, plumbers & carpenters",
+  "first_step": "Keep away from the sparking point, and don't touch it or use water on it.",
+  "plan": [
+   "safety_first",
+   "diy_check",
+   "match_uc_service",
+   "job_brief"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P4|Damp patch on the living room wall": {
+  "outcome": "brand",
+  "job": "Damp wall or seepage",
+  "service": "Painting & waterproofing",
+  "first_step": "Find the likely source: a bathroom on the other side, the roof, or an outside wall",
+  "plan": [
+   "diy_check",
+   "match_uc_service",
+   "job_brief"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P5|Cockroaches in the kitchen": {
+  "outcome": "diy",
+  "job": "Cockroaches",
+  "service": "",
+  "first_step": "Clean crumbs and grease, and don't leave dishes overnight",
+  "plan": [
+   "diy_check",
+   "due_date"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P5|Geyser is not heating": {
+  "outcome": "diy",
+  "job": "Geyser not heating or leaking",
+  "service": "",
+  "first_step": "Check that the geyser switch is on and its light glows",
+  "plan": [
+   "diy_check"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P5|Tube light is not working": {
+  "outcome": "diy",
+  "job": "Light, tube light or bulb not working",
+  "service": "",
+  "first_step": "Switch off at the board, then replace the bulb or tube with the same type",
+  "plan": [
+   "diy_check"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P5|Seepage on the balcony wall": {
+  "outcome": "uc",
+  "job": "Damp wall or seepage",
+  "service": "Painting & waterproofing",
+  "first_step": "Find the likely source: a bathroom on the other side, the roof, or an outside wall",
+  "plan": [
+   "diy_check",
+   "match_uc_service",
+   "job_brief"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P6|Living room wall needs a paint touch-up": {
+  "outcome": "diy",
+  "job": "Small wall touch-up or repainting",
+  "service": "",
+  "first_step": "For a small mark, a matching paint tester and a small brush are enough",
+  "plan": [
+   "diy_check"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P6|AC needs servicing": {
+  "outcome": "uc",
+  "job": "AC service (routine)",
+  "service": "AC & appliance repair",
+  "first_step": "Clean the filters every 2–3 weeks in summer",
+  "plan": [
+   "diy_check",
+   "match_uc_service",
+   "job_brief",
+   "due_date"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P6|Bathroom flush is leaking": {
+  "outcome": "diy",
+  "job": "Toilet flush running or not working",
+  "service": "",
+  "first_step": "Lift the cistern lid",
+  "plan": [
+   "diy_check"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P6|Terrace needs waterproofing": {
+  "outcome": "uc",
+  "job": "Terrace needs waterproofing",
+  "service": "Painting & waterproofing",
+  "first_step": "",
+  "plan": [
+   "diy_check",
+   "match_uc_service",
+   "job_brief"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ },
+ "P4|AC filter is dirty": {
+  "outcome": "diy",
+  "job": "Dirty AC filter",
+  "service": "",
+  "first_step": "Switch off and unplug the AC",
+  "plan": [
+   "diy_check"
+  ],
+  "provider": "groq:openai/gpt-oss-120b"
+ }
+}

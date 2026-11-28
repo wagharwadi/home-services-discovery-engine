@@ -104,7 +104,9 @@ def main():
                 actual[kind] += 1
                 agent[res["outcome"]] += 1
         people.append({"code": code, "profile": profile, "jobs": rows})
-    out = {"people": people, "putoff": putoff, "n_jobs": sum(len(p["jobs"]) for p in people),
+    used = Counter(cache[f"{c}|{t}"]["provider"] for c, _, _, jobs, put in PEOPLE for t in [j[0] for j in jobs] + put
+                   if f"{c}|{t}" in cache)
+    out = {"people": people, "putoff": putoff, "n_jobs": sum(len(p["jobs"]) for p in people), "providers": dict(used),
            "tally": {"actual": dict(actual), "agent": dict(agent)},
            "model": sorted({v["provider"] for v in cache.values()}), "prompt": G.PROMPT_VERSION}
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

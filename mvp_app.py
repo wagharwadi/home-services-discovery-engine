@@ -97,16 +97,23 @@ def handle(call: dict) -> dict:
     try:
         if kind == "plan":
             issue = scrub(p.get("issue", "")).strip()
-            if issue:
-                ok, why = can_call()
-                if not ok:
-                    return {"error": why}
             items = {k: v for k, v in (p.get("items") or {}).items()
                      if k in P.HOME_ITEMS and (v in P.LAST_DONE or v == "today")}
             items = {k: ("lt1m" if v == "today" else v) for k, v in items.items()}
-            plan = P.build_plan(str(p.get("anchor", "ac")), "rent" if p.get("home") == "rent" else "own", items, issue)
+            args = (str(p.get("anchor", "ac")), "rent" if p.get("home") == "rent" else "own", items)
+            why = ""
             if issue:
-                count_call()
+                ok, why = can_call()
+                if ok:
+                    try:
+                        plan = P.build_plan(*args, issue)
+                        count_call()
+                        return plan
+                    except Exception:  # noqa: BLE001  (AI busy or out of quota): the rules-only plan still works
+                        why = "The AI that reads your problem is busy right now."
+            plan = P.build_plan(*args, "")
+            if issue:
+                plan["issue_error"] = f"{why} This plan covers your home; ask about your problem again in step 5 in a minute."
             return plan
         if kind == "fix":
             text = scrub(p.get("text", "")).strip()

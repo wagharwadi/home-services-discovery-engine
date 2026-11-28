@@ -213,6 +213,21 @@ The agent inside both is the same (`ghar_core.py`, job guide `data/job_guide.csv
 
 **Known miss in v2:** "light nahi aa rahi" was read as the power tripping instead of asking "one bulb or the whole house?".
 
+**Replay of the interviewees' real jobs** (`make_replay.py` → `data/replay.json`, shown in step 6 of Ghar Next). All 20 jobs the 6 people had after their UC booking, plus 7 jobs they had put off, ran through the same agent.
+
+| What actually happened (20 jobs) | Jobs | What Ghar Next would have said | Jobs |
+|---|---|---|---|
+| Local person or society group | 9 | Safe do-it-yourself step first, with the UC service if it fails | 13 |
+| The appliance brand | 3 | The UC service | 3 |
+| Landlord or building | 3 | One question first | 2 |
+| Booked on UC | 2 | Brand or landlord first | 1 |
+| Did it themselves | 2 | Safety steps first | 1 |
+| UC pro called off the app | 1 | | |
+
+- **Models:** 8 answers came from Gemini `gemini-3.5-flash-lite`. The free daily quota ran out, so 19 came from the Groq backup `gpt-oss-120b`. The page says so.
+- **Correction found by the replay:** "AC filter is dirty" was matched to a full AC service, so the agent named a UC service for a job P4 had done himself. The job guide had no "clean the AC filter" job, so one was added (DIY, with the UC service as the fallback), and that job was re-run.
+- **Still to do:** re-run the 40-problem eval as v3 on the new guide (34 jobs) once the Gemini quota resets.
+
 **Caveat:** v2 was fixed after seeing v1's misses on the same set, so its score is optimistic. The 3 user tests are the unseen test.
 
 ## 9. Decision log (dated)

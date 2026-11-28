@@ -358,6 +358,7 @@ function createApp(root) {
       const edge = m.at < 12 ? ' l' : m.at > 78 ? ' r' : '';
       strip.append(h('div', { class: 'mk' + (m.now ? ' now' : '') + edge, style: `left:${m.at / 90 * 100}%` }, h('i'), h('span', { style: `bottom:${24 + y * 16}px` }, m.label))); });
     const cards = h('div', { class: 'cards' });
+    if (p.issue_error) cards.append(h('div', { class: 'card muted wide' }, h('h4', null, 'Your problem'), h('div', { class: 'sub' }, p.issue_error)));
     if (issue) cards.append(h('div', { class: 'card wide' }, h('div', { class: 'lbl', style: 'margin-top:0' }, 'Your problem today'), renderTurn(issue, { original: S.issue })));
     p.due.forEach(e => cards.append(dueCard(e)));
     p.unsure.forEach(e => cards.append(h('div', { class: 'card due' }, h('h4', null, e.label), h('div', { class: 'sub' }, e.why),
@@ -517,11 +518,15 @@ function createApp(root) {
     slides[5].replaceChildren(
       h('div', { class: 'kicker' }, 'Step 6 · Replay'),
       h('h2', { class: 'title' }, `${R.people.length} real people, ${R.n_jobs} real jobs after their first booking`),
-      h('p', { class: 'lede' }, 'Every home job each interviewee had in the weeks after their UC booking, run through the same agent. UC got ' + (R.tally.actual.uc || 0) + ' of them.'),
+      h('p', { class: 'lede' }, `Every home job each interviewee had in the weeks after their UC booking. UC got ${R.tally.actual.uc || 0} of ${R.n_jobs}. ` +
+        `Run through the same agent, Ghar Next answers all ${R.n_jobs} on the spot: a safe first step people can do themselves, with the UC service if it fails, ` +
+        'or the UC service straight away when a professional is needed. That makes it the first place to ask, instead of the building group.'),
       h('div', { class: 'bars' }, a.el, b.el),
       h('div', { class: 'colhead' }, h('span', null, 'The job'), h('span', null, 'What they did'), h('span', null, 'Ghar Next would say')),
       people, put,
-      h('p', { class: 'honest' }, 'Honest limits: this shows what the agent would have said, not what people would have done. Jobs controlled by a landlord or an appliance brand stay with them; the agent says so.'));
+      h('p', { class: 'honest' }, 'Honest limits: this shows what the agent would have said, not what people would have done. Jobs controlled by a landlord or an appliance brand stay with them; the agent says so. ',
+        R.providers ? 'Agent answers came from ' + Object.entries(R.providers).map(([k, v]) => `${k.split(':').pop()} (${v})`).join(' and ') +
+          (Object.keys(R.providers).length > 1 ? '; the free Gemini quota ran out partway, so the rest used the backup model.' : '.') : ''));
     await sleep(80);
     if (run !== S.run) return;
     [...a.parts, ...b.parts].forEach(d => { d.style.width = d.dataset.w; });
