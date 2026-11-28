@@ -239,7 +239,7 @@ function createApp(root) {
       h('div', { class: 'section' }, h('h3', null, 'What did you just book?', h('small', null, 'pick one to try it')), tiles),
       h('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:16px' },
         h('button', { class: 'btn purple', type: 'button', onclick: () => demo() }, icon('play', 14), 'Watch the demo (80 seconds)')),
-      h('div', { class: 'research' }, h('b', null, 'Why here? '), 'In our interviews, 5 of 6 people expected something after the job and nothing came ("Kuch nahi. Bas rating ka message aaya."). Their next 20 home jobs went to UC only twice.'))));
+      h('div', { class: 'research' }, h('b', null, 'Why here? '), 'In our interviews, 5 of 6 people expected a reminder or follow-up after the job; most got only a rating request ("Kuch nahi. Bas rating ka message aaya."). Their next 20 home jobs went to UC only twice.'))));
   }
   function pickAnchor(key) {
     S.anchor = key;
@@ -351,12 +351,18 @@ function createApp(root) {
     const strip = h('div', { class: 'strip' }, h('div', { class: 'axis' }));
     [0, 30, 60, 90].forEach(d => strip.append(h('span', { class: 'tickl' + (d === 0 ? ' first' : d === 90 ? ' last' : ''), style: `left:${d / 90 * 100}%` },
       d === 0 ? 'Today' : `${d} days`)));
-    const marks = p.due.map(e => ({ at: Math.max(0, Math.min(90, e.due_in)), label: e.label, now: e.due_in <= 0 }));
-    if (issue && issue.job_id && issue.job_id !== 'none') marks.unshift({ at: 0, label: 'Your problem', now: true });
+    const raw = p.due.map(e => ({ at: Math.max(0, Math.min(90, e.due_in)), label: e.label, now: e.due_in <= 0 }));
+    if (issue && issue.job_id && issue.job_id !== 'none') raw.unshift({ at: 0, label: 'Your problem', now: true });
+    raw.sort((a, b) => a.at - b.at);
+    const marks = [];                     // markers within 5 days of each other share one dot and one label line
+    raw.forEach(m => { const g = marks.find(x => Math.abs(x.at - m.at) <= 5);
+      if (g) { g.label += ' · ' + m.label; g.now = g.now || m.now; } else marks.push({ ...m }); });
     const used = [];
-    marks.forEach(m => { let y = 0; while (used.some(u => Math.abs(u.at - m.at) < 12 && u.y === y)) y++; used.push({ at: m.at, y });
+    let maxY = 0;
+    marks.forEach(m => { let y = 0; while (used.some(u => Math.abs(u.at - m.at) < 16 && u.y === y)) y++; used.push({ at: m.at, y }); maxY = Math.max(maxY, y);
       const edge = m.at < 12 ? ' l' : m.at > 78 ? ' r' : '';
       strip.append(h('div', { class: 'mk' + (m.now ? ' now' : '') + edge, style: `left:${m.at / 90 * 100}%` }, h('i'), h('span', { style: `bottom:${24 + y * 16}px` }, m.label))); });
+    strip.style.marginTop = (8 + maxY * 16) + 'px';      // room above the axis when labels have to stack
     const cards = h('div', { class: 'cards' });
     if (p.issue_error) cards.append(h('div', { class: 'card muted wide' }, h('h4', null, 'Your problem'), h('div', { class: 'sub' }, p.issue_error)));
     if (issue) cards.append(h('div', { class: 'card wide' }, h('div', { class: 'lbl', style: 'margin-top:0' }, 'Your problem today'), renderTurn(issue, { original: S.issue })));

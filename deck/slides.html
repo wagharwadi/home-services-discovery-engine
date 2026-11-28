@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NL_UrbanCompany: why customers don't book again within 90 days</title>
+<link rel="stylesheet" href="deck.css">
+<script>
+  // ?only=s3 shows one slide (for the per-slide PNG checks)
+  const only = new URLSearchParams(location.search).get('only');
+  if (only) document.write('<style>.slide{display:none}#' + only + '{display:block}</style>');
+</script>
+</head>
+<body>
+
+<!-- ============================================================ 1. metric decomposition -->
+<section class="slide" id="s1">
+  <div class="bar">
+    <div class="brand"><img src="img/uc_mark.png" alt="Urban Company"><span class="p">Urban Company</span><span class="cs">90-day rebook rate</span></div>
+    <div class="tabs"><span class="tab on">Problem</span><span class="tab">Solution</span><span class="tab">Proof &amp; plan</span></div>
+  </div>
+  <h1>For most customers, the only way back within 90 days is a different service</h1>
+  <div class="sub">The metric counts any completed booking, but an AC service, deep clean or pest treatment isn't due again for months.</div>
+  <div class="rule"></div>
+  <div class="cols c-4-8">
+    <div>
+      <div class="mk"><span class="n">1.1</span><span class="l">The metric</span></div>
+      <div class="panel"><b>R90</b> = anchored customers who complete another booking within 90 days ÷ all anchored customers</div>
+      <ul class="list" style="margin-top:6px">
+        <li>Anchor: first completed core-category booking in the month</li>
+        <li>Excluded: InstaHelp; redos, warranty claims and refunds don't count as returns</li>
+      </ul>
+      <div class="stat" style="margin-top:12px"><div class="v pu">83%</div><div class="d">of UC's FY26 net transaction value came from retained customers (Q1 FY27 letter)</div></div>
+    </div>
+    <div>
+      <div class="mk"><span class="n">1.2</span><span class="l">A return needs all four</span><span class="r muted">our breakdown</span></div>
+      <div class="tree">
+        <div class="node"><div class="k">N</div><b>A need comes up</b><span class="o muted">Not ours:</span> the home decides</div>
+        <div class="node on"><div class="k">C</div><b>UC comes to mind</b><span class="o" style="color:var(--pu)">Ours:</span> knows UC does it, thinks of it first, knows it's due</div>
+        <div class="node"><div class="k">W</div><b>UC wins vs others</b><span class="o muted">Partly:</span> trust and effort; price and pro pay are banned</div>
+        <div class="node"><div class="k">F</div><b>The job completes</b><span class="o muted">Barely:</span> supply and pros are off-limits</div>
+      </div>
+      <div class="panel" style="margin-top:12px"><b>Same service due again in:</b>
+        <span class="chip k">AC ~6 months</span> <span class="chip k">pest control ~6 months</span> <span class="chip k">deep clean 3–12 months</span> <span class="chip k">salon ~4 weeks</span>
+        <div style="margin-top:6px">So for long-cycle first jobs, a return within 90 days has to be <b>a different service</b>.</div></div>
+    </div>
+  </div>
+  <div class="sowhat"><b class="k">So what:</b> the product's job is node C for a <b>different</b> service, the part a customer-side product can move.</div>
+  <div class="foot"><span>Sources: NextLeap brief; UC Q1 FY27 shareholder letter; step2_metric_breakdown.md</span><span>1</span></div>
+</section>
+
+<!-- ============================================================ 2. the Discovery Engine -->
+<section class="slide" id="s2">
+  <div class="bar">
+    <div class="brand"><img src="img/uc_mark.png" alt="Urban Company"><span class="p">Urban Company</span><span class="cs">90-day rebook rate</span></div>
+    <div class="tabs"><span class="tab on">Problem</span><span class="tab">Solution</span><span class="tab">Proof &amp; plan</span></div>
+  </div>
+  <h1>An AI engine read 19,343 public posts, corrected for who posts, and was checked by a person</h1>
+  <div class="rule"></div>
+  <div class="cols c-5-7">
+    <div>
+      <div class="mk"><span class="n">2.1</span><span class="l">How it works</span><a class="r" target="_blank" rel="noopener" href="https://home-services-discovery.streamlit.app/?embed=true">Open it live ↗</a></div>
+      <ol class="rail">
+        <li><div class="n">19,343</div><div class="t">Collected<span>Play, App Store, complaints, YouTube, other apps, UC letters</span></div></li>
+        <li><div class="n">11,687</div><div class="t">Relevant<span>duplicates and personal data removed</span></div></li>
+        <li><div class="n">11,351</div><div class="t">AI-tagged<span>one fixed prompt, 10 fields per post</span></div></li>
+        <li><div class="n">99%</div><div class="t">Quotes verbatim<span>"came back" kept only with a quote</span></div></li>
+        <li><div class="n">16</div><div class="t">Themes, ranked<span>AI draft; a person changed 8 of 16</span></div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="mk"><span class="n">2.2</span><span class="l">The brief's two biases</span></div>
+      <div class="panel"><b>Complaints are loud.</b> Sampled 3,000 reviews per star, then reweighted to UC's real rating mix: praise goes from <b>15% to 84%</b>.</div>
+      <div class="panel"><b>Quiet leavers leave no trace.</b> Added home-service videos not about UC and other apps' reviews, then interviews and a survey.</div>
+      <div class="mk" style="margin-top:12px"><span class="n">2.3</span><span class="l">Checked by a person</span></div>
+      <div class="tiles">
+        <div class="tile pu"><div class="stat"><div class="v pu">87%</div><div class="d">agreement with 24 hand-labelled posts (86% on the 4 key fields)</div></div></div>
+        <div class="tile"><div class="stat"><div class="v">4</div><div class="d">AI errors caught and corrected, logged in the Evidence Log</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sowhat"><b class="k">So what:</b> public data explains why people leave <b>after a failure</b>, not why they quietly don't come back.</div>
+  <div class="foot"><span>Gemini 3.5 Flash-Lite; golden set labelled by a second person; full method in the AI Evidence Log</span><span>2</span></div>
+</section>
+
+<!-- ============================================================ 3. discovery findings -->
+<section class="slide" id="s3">
+  <div class="bar">
+    <div class="brand"><img src="img/uc_mark.png" alt="Urban Company"><span class="p">Urban Company</span><span class="cs">90-day rebook rate</span></div>
+    <div class="tabs"><span class="tab on">Problem</span><span class="tab">Solution</span><span class="tab">Proof &amp; plan</span></div>
+  </div>
+  <h1>Failures fill public posts, but they don't separate who comes back</h1>
+  <div class="sub">Returners report poor work and no-shows almost as often as leavers do.</div>
+  <div class="rule"></div>
+  <div class="cols c-7-5">
+    <div>
+      <div class="mk"><span class="n">3.1</span><span class="l">Share mentioning each failure</span></div>
+      <div class="legend"><span><i style="background:var(--pu)"></i>came back (505)</span><span><i style="background:var(--am-m)"></i>left or switched (872)</span></div>
+      <div class="bars">
+        <div class="row"><div class="nm">Poor work</div><div class="pair"><div class="b"><i style="width:208px"></i><span>26%</span></div><div class="b two"><i style="width:232px"></i><span>29%</span></div></div></div>
+        <div class="row"><div class="nm">No-show or late</div><div class="pair"><div class="b"><i style="width:128px"></i><span>16%</span></div><div class="b two"><i style="width:152px"></i><span>19%</span></div></div></div>
+        <div class="row"><div class="nm">Refund and support</div><div class="pair"><div class="b"><i style="width:60px"></i><span>7.5%</span></div><div class="b two"><i style="width:118px"></i><span>14.7%</span></div></div></div>
+        <div class="row"><div class="nm">Surprise charges</div><div class="pair"><div class="b"><i style="width:54px"></i><span>6.7%</span></div><div class="b two"><i style="width:94px"></i><span>11.7%</span></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="mk"><span class="n">3.2</span><span class="l">What the brief allows</span></div>
+      <div class="tb" style="grid-template-columns:1fr auto">
+        <div class="hd">Nothing went wrong, but…</div><div class="hd">Posts</div>
+        <div>Small jobs aren't worth booking</div><div>96</div>
+        <div>Can't rebook my preferred pro</div><div>83</div>
+        <div>Can't find a service UC offers</div><div>69</div>
+        <div>Hire the same pro off the app</div><div>36</div>
+        <div>No reminder when it's due</div><div>6</div>
+      </div>
+      <div class="stat" style="margin-top:10px"><div class="v am">12%</div><div class="d">of leavers (107 of 872) give a reason where nothing went wrong</div></div>
+    </div>
+  </div>
+  <div class="sowhat"><b class="k">So what:</b> fixing failures is ruled out by the brief, and public posts barely show the rest. We asked people.</div>
+  <div class="foot"><span>9,961 core-category posts; city, household and channel stated in under 4% of posts, so the survey asked</span><span>3</span></div>
+</section>
+
+<!-- ============================================================ 4. user research -->
+<section class="slide" id="s4">
+  <div class="bar">
+    <div class="brand"><img src="img/uc_mark.png" alt="Urban Company"><span class="p">Urban Company</span><span class="cs">90-day rebook rate</span></div>
+    <div class="tabs"><span class="tab on">Problem</span><span class="tab">Solution</span><span class="tab">Proof &amp; plan</span></div>
+  </div>
+  <h1>After their booking, 18 of 20 home jobs went to someone else</h1>
+  <div class="sub">6 interviews (2 came back, 4 didn't; 1 to 10+ bookings each) and 26 survey answers.</div>
+  <div class="rule"></div>
+  <div class="cols c-6-6">
+    <div>
+      <div class="mk"><span class="n">4.1</span><span class="l">Every later job, 6 people</span></div>
+      <div class="stack">
+        <div style="width:45%;background:var(--ink)">9</div><div style="width:15%;background:var(--bl)">3</div>
+        <div style="width:15%;background:var(--am)">3</div><div style="width:10%;background:#7A7A7A">2</div>
+        <div style="width:5%;background:#B0B0B0">1</div><div style="width:10%;background:var(--pu)">2</div>
+      </div>
+      <p style="margin-top:6px"><b>UC crossed their mind only 5 times, and briefly.</b></p>
+      <div class="legend" style="margin-top:2px"><span><i style="background:var(--ink)"></i>local or society group</span><span><i style="background:var(--bl)"></i>brand</span><span><i style="background:var(--am)"></i>landlord</span><span><i style="background:#7A7A7A"></i>self</span><span><i style="background:#B0B0B0"></i>pro off-app</span><span><i style="background:var(--pu)"></i>UC</span></div>
+      <div class="callout" style="margin-top:12px"><div class="q">“</div><div class="t">Group mein poochh lo, sab bata dete hain. UC mein kisko poochhun?</div>
+        <div class="w">P6, Bhopal: "Ask the group and everyone tells you. Who do I ask on UC?"</div></div>
+    </div>
+    <div>
+      <div class="mk"><span class="n">4.2</span><span class="l">Survey: came back in ~3 months</span></div>
+      <div class="tb" style="grid-template-columns:1fr auto">
+        <div class="on"><b>Opens UC first</b></div><div class="on"><b>14 of 14</b></div>
+        <div>Asks someone they know first</div><div>1 of 11</div>
+        <div>Booked 2+ types of service</div><div>12 of 16</div>
+        <div>Booked only 1 type</div><div>3 of 10</div>
+      </div>
+      <div class="mk" style="margin-top:12px"><span class="n">4.3</span><span class="l">Engine vs interviews</span></div>
+      <ul class="list">
+        <li><b>No reminder:</b> 6 posts, but 5 of 6 people wanted one</li>
+        <li><b>Can't find a service:</b> all 6 missed one UC offers</li>
+        <li><b>Preferred pro, small jobs, off-app hiring:</b> confirmed</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sowhat"><b class="k">So what:</b> the leak isn't a bad job. UC just isn't the first place people ask for the <b>next, different</b> job.</div>
+  <div class="foot"><span>Interviews and survey 28 Nov; small, self-selected sample: shows direction, not size</span><span>4</span></div>
+</section>
+
+<!-- ============================================================ 5. segment, root cause, problem -->
+<section class="slide" id="s5">
+  <div class="bar">
+    <div class="brand"><img src="img/uc_mark.png" alt="Urban Company"><span class="p">Urban Company</span><span class="cs">90-day rebook rate</span></div>
+    <div class="tabs"><span class="tab on">Problem</span><span class="tab">Solution</span><span class="tab">Proof &amp; plan</span></div>
+  </div>
+  <h1>Occasional customers file UC under the one job they booked</h1>
+  <div class="sub">When a different job comes up, the building group is faster to reach, even when the first job went fine.</div>
+  <div class="rule"></div>
+  <div class="cols c-6-6">
+    <div>
+      <div class="mk"><span class="n">5.1</span><span class="l">Target segment</span></div>
+      <div class="panel">Occasional customers whose first job was <b>long-cycle</b>: AC, cleaning, plumbing, pest control, painting.</div>
+      <div class="tb" style="grid-template-columns:1fr auto;margin-top:8px">
+        <div class="hd">Came back less often</div><div class="hd">Came back</div>
+        <div>Found UC in an emergency</div><div>1 of 7</div>
+        <div>Lives outside a metro</div><div>3 of 11</div>
+        <div>Booked only one type of service</div><div>3 of 10</div>
+      </div>
+      <div class="mk" style="margin-top:12px"><span class="n">5.2</span><span class="l">Root cause</span></div>
+      <p>Nothing links the next, different job to UC. <span class="muted">Workarounds: the society WhatsApp group, the guard's number, the pro's own number, or putting it off.</span></p>
+    </div>
+    <div>
+      <div class="mk"><span class="n">5.3</span><span class="l">A real 90 days: P6, Bhopal</span></div>
+      <ul class="tl">
+        <li class="uc"><b>Kitchen deep clean on UC.</b> The work was fine.</li>
+        <li><b>Wall touch-up:</b> a painter 3 people named in the society group</li>
+        <li><b>AC service:</b> the local shop's AC technician</li>
+        <li><b>Leaking flush:</b> a plumber from the WhatsApp group</li>
+      </ul>
+      <div class="panel" style="margin-top:6px">UC crossed her mind "ek second ke liye" (for a second).</div>
+      <div class="mk" style="margin-top:12px"><span class="n">5.4</span><span class="l">Why it matters</span></div>
+      <p>For UC: cross-category repeat, its own stated lever ("expanding assortment into underpenetrated categories", Q1 FY27).</p>
+    </div>
+  </div>
+  <div class="sowhat"><b class="k">Problem:</b> UC isn't the first place occasional customers ask for their next, different home job.</div>
+  <div class="foot"><span>step8_problem_definition.md</span><span>5</span></div>
+</section>
+
+<!-- ============================================================ 6. why this solution -->
+<section class="slide" id="s6">
+  <div class="bar">
+    <div class="brand"><img src="img/uc_mark.png" alt="Urban Company"><span class="p">Urban Company</span><span class="cs">90-day rebook rate</span></div>
+    <div class="tabs"><span class="tab">Problem</span><span class="tab on">Solution</span><span class="tab">Proof &amp; plan</span></div>
+  </div>
+  <h1>Meet customers when UC has their attention: right after the job</h1>
+  <div class="sub">Three options, scored on evidence, fit with the 90-day window and the brief's limits.</div>
+  <div class="rule"></div>
+  <div class="tb" style="grid-template-columns:200px 1fr 1fr 1fr">
+    <div class="hd"></div><div class="hd">A. Remind when it's due</div><div class="hd on">B. Know UC does the next job ✓</div><div class="hd">C. Get my pro back</div>
+    <div class="hd">Evidence</div><div>5 of 6 wanted a reminder</div><div class="on">18 of 20 jobs went elsewhere; all 6 missed a service</div><div>Returners already ask for their pro</div>
+    <div class="hd">90-day fit</div><div>Weak: most are due after 90 days</div><div class="on"><b>Strong:</b> a different service is the route back</div><div>Medium: same-category only</div>
+    <div class="hd">Within the brief</div><div>Yes</div><div class="on">Yes</div><div>Partly: pro supply is banned</div>
+    <div class="hd">MVP to test</div><div>Thin: a reminder</div><div class="on">A real task on your own home</div><div>Can't book or message pros</div>
+  </div>
+  <div class="cols c-6-6" style="margin-top:12px">
+    <div class="panel"><b>Chosen: B, with A as a feature.</b> <span class="muted">Not taken: small jobs and off-app hiring; their levers (pricing, pro rules) are banned.</span></div>
+    <div class="callout" style="padding:10px 16px"><div class="t" style="font-size:19px">Our first MVP waited for people to bring a problem. That repeats the leak, so v2 starts on the rating screen.</div></div>
+  </div>
+  <div class="sowhat"><b class="k">So what:</b> Ghar Next starts on <b>the rating screen</b>, where 5 of 6 people expected a follow-up.</div>
+  <div class="foot"><span>step8_problem_options.md</span><span>6</span></div>
+</section>
+
+<!-- ============================================================ 7. the MVP -->
+<section class="slide" id="s7">
+  <div class="bar">
+    <div class="brand"><img src="img/uc_mark.png" alt="Urban Company"><span class="p">Urban Company</span><span class="cs">90-day rebook rate</span></div>
+    <div class="tabs"><span class="tab">Problem</span><span class="tab on">Solution</span><span class="tab">Proof &amp; plan</span></div>
+  </div>
+  <h1>Ghar Next turns the rating screen into a 60-second home check</h1>
+  <div class="rule"></div>
+  <div class="cols" style="grid-template-columns:290px 1fr 1fr;gap:26px">
+    <div class="shot" style="border:0"><img src="img/mvp_phone.png" alt="Booking completed screen with the new Ghar Next card"></div>
+    <div>
+      <div class="mk"><span class="n">7.1</span><span class="l">The flow</span><a class="r" target="_blank" rel="noopener" href="https://ghar-fix.streamlit.app/?embed=true">Try it ↗</a></div>
+      <ol class="list" style="list-style:none">
+        <li><b>Home check:</b> taps, plus a problem in your own words</li>
+        <li><b>Agent at work:</b> each tool lights up</li>
+        <li><b>Your 90 days:</b> what's due, what's held back, a calendar file</li>
+        <li><b>Something broke?</b> safe first step, or the UC service</li>
+        <li><b>Replay</b> of the interviewees' real jobs</li>
+      </ol>
+      <div class="panel" style="margin-top:10px">"Watch the demo" plays it end to end in 80 seconds.</div>
+    </div>
+    <div>
+      <div class="mk"><span class="n">7.2</span><span class="l">AI reads, rules decide</span></div>
+      <div class="tb" style="grid-template-columns:1fr auto">
+        <div>Read the customer's words</div><div><span class="chip pu">AI</span></div>
+        <div>Safety first, one question</div><div><span class="chip k">rules</span></div>
+        <div>Can you do it yourself?</div><div><span class="chip k">rules</span></div>
+        <div>Name the UC service</div><div><span class="chip k">rules</span></div>
+        <div>When it's due again</div><div><span class="chip k">rules</span></div>
+      </div>
+      <p style="margin-top:8px"><b>Never</b> books, messages anyone, scrapes UC or quotes prices.</p>
+    </div>
+  </div>
+  <div class="sowhat"><b class="k">So what:</b> one card after the job turns a single booking into <b>a plan for the home's next 90 days</b>.</div>
+  <div class="foot"><span>Live: ghar-fix.streamlit.app · built on Streamlit with Gemini (Groq backup)</span><span>7</span></div>
+</section>
+
+<!-- ============================================================ 8. proof -->
+<section class="slide" id="s8">
+  <div class="bar">
+    <div class="brand"><img src="img/uc_mark.png" alt="Urban Company"><span class="p">Urban Company</span><span class="cs">90-day rebook rate</span></div>
+    <div class="tabs"><span class="tab">Problem</span><span class="tab">Solution</span><span class="tab on">Proof &amp; plan</span></div>
+  </div>
+  <h1>Right tool 98% of the time, zero unneeded services suggested</h1>
+  <div class="sub">40 written test problems, a replay of the interviewees' 20 real jobs, and 3 live user tests.</div>
+  <div class="rule"></div>
+  <div class="cols c-3">
+    <div>
+      <div class="mk"><span class="n">8.1</span><span class="l">Test: 40 problems</span></div>
+      <div class="tiles">
+        <div class="tile pu"><div class="stat"><div class="v pu">98%</div><div class="d">right tool, right moment</div></div></div>
+        <div class="tile gr"><div class="stat"><div class="v gr">0</div><div class="d">unneeded services</div></div></div>
+        <div class="tile"><div class="stat"><div class="v">100%</div><div class="d">DIY first when right</div></div></div>
+        <div class="tile am"><div class="stat"><div class="v am">5/5</div><div class="d">emergencies: safety first</div></div></div>
+      </div>
+      <p class="muted" style="margin-top:6px">AI's own plan: 58% in v1, 98% in v3</p>
+    </div>
+    <div>
+      <div class="mk"><span class="n">8.2</span><span class="l">Replay: 20 real jobs</span></div>
+      <p style="margin-bottom:4px">What happened</p>
+      <div class="stack" style="height:34px"><div style="width:10%;background:var(--pu)">2</div><div style="width:90%;background:var(--ink)">18 elsewhere</div></div>
+      <p style="margin:8px 0 4px">What Ghar Next would say</p>
+      <div class="stack" style="height:34px"><div style="width:65%;background:var(--gr)">13 DIY first</div><div style="width:15%;background:var(--pu)">3</div><div style="width:20%;background:#7A7A7A">4</div></div>
+      <p class="muted" style="margin-top:6px">3 = the UC service; 4 = safety, a question, or "ask your landlord"</p>
+    </div>
+    <div>
+      <div class="mk"><span class="n">8.3</span><span class="l">User tests</span></div>
+      <div class="panel"><b>3 people from the segment</b>, on their own homes, 29 Nov – 1 Dec. Results to be added here.</div>
+      <div class="mk" style="margin-top:10px"><span class="n">8.4</span><span class="l">Caught in testing</span></div>
+      <ul class="list am"><li>v1 skipped the DIY check for pro jobs; rules caught all 15</li><li>The replay sent "dirty AC filter" to a paid service; now DIY</li></ul>
+    </div>
+  </div>
+  <div class="sowhat"><b class="k">So what:</b> it answers every real job on the spot, so <b>it can be the first place to ask</b> instead of the group.</div>
+  <div class="foot"><span>ghar_eval.md (v3, 29 Nov); replay: what the agent would say, not what people would do</span><span>8</span></div>
+</section>
+
+<!-- ============================================================ 9. success metrics -->
+<section class="slide" id="s9">
+  <div class="bar">
+    <div class="brand"><img src="img/uc_mark.png" alt="Urban Company"><span class="p">Urban Company</span><span class="cs">90-day rebook rate</span></div>
+    <div class="tabs"><span class="tab">Problem</span><span class="tab">Solution</span><span class="tab on">Proof &amp; plan</span></div>
+  </div>
+  <h1>It works only if returns to a different service rise without pushing anything</h1>
+  <div class="sub">One A/B test reads the goal and the guardrails together.</div>
+  <div class="rule"></div>
+  <div class="cols c-3">
+    <div>
+      <div class="mk"><span class="n">9.1</span><span class="l">The goal</span></div>
+      <div class="tb" style="grid-template-columns:1fr">
+        <div class="on"><b>R90</b> (business)</div>
+        <div class="on"><b>R90 to a different service</b> (our outcome)</div>
+        <div>Home checks started and finished</div>
+        <div>Plans with a different service due</div>
+        <div>Came back to ask "something broke?"</div>
+        <div>Named service → booked in 14 days</div>
+      </div>
+    </div>
+    <div>
+      <div class="mk"><span class="n">9.2</span><span class="l">Agent + no-nudge</span></div>
+      <ul class="list">
+        <li><b>Right tool:</b> 40-problem test before every release; weekly labelled sample</li>
+        <li><b>Rule-override rate:</b> how often rules fix the AI (40% → 0%)</li>
+        <li><b>Nudge rate 0:</b> no service when DIY comes first</li>
+        <li><b>Refunds and redos:</b> no higher than control</li>
+        <li><b>DIY-first rate</b> ≥ 85% (today 100%)</li>
+      </ul>
+    </div>
+    <div>
+      <div class="mk"><span class="n">9.3</span><span class="l">Test size</span></div>
+      <div class="tb" style="grid-template-columns:1fr auto">
+        <div class="hd">Baseline, lift</div><div class="hd">Per arm</div>
+        <div>30%, +2 points</div><div>8,241</div>
+        <div>50%, +2 points</div><div>9,811</div>
+        <div>50%, +1 point</div><div>39,244</div>
+      </div>
+      <p style="margin-top:8px">~253k first-timers a month: <b>a 10% arm for one month</b> detects +2 points.</p>
+      <div class="panel" style="margin-top:8px"><b>Rollout:</b> staff dogfood → 10% test → expand</div>
+    </div>
+  </div>
+  <div class="sowhat"><b class="k">So what:</b> ship to 10% in 2 metros and 2 other cities; expand only if <b>no guardrail breaks</b>.</div>
+  <div class="foot"><span>α 0.05, power 0.8; first-timers from the Q2 FY27 letter (0.76M a quarter); step10_metrics_risks.md</span><span>9</span></div>
+</section>
+
+<!-- ============================================================ 10. risks and limitations -->
+<section class="slide" id="s10">
+  <div class="bar">
+    <div class="brand"><img src="img/uc_mark.png" alt="Urban Company"><span class="p">Urban Company</span><span class="cs">90-day rebook rate</span></div>
+    <div class="tabs"><span class="tab">Problem</span><span class="tab">Solution</span><span class="tab on">Proof &amp; plan</span></div>
+  </div>
+  <h1>The biggest risk is feeling like selling, so it's measured first</h1>
+  <div class="rule"></div>
+  <div class="cols c-7-5">
+    <div>
+      <div class="mk"><span class="n">10.1</span><span class="l">Risks and fixes</span></div>
+      <div class="tb" style="grid-template-columns:230px 1fr">
+        <div class="hd">Risk</div><div class="hd">Fix</div>
+        <div class="on"><b>Feels like selling</b></div><div class="on">DIY first; "held back, not due"; nudge rate and refunds watched</div>
+        <div><b>Unsafe DIY advice</b></div><div>Electrical, gas, height: always a pro; safety review</div>
+        <div><b>AI misreads it</b></div><div>Rules check; one question; override-rate alarm</div>
+        <div><b>Service not in city</b></div><div>Check UC's own catalogue before naming it</div>
+        <div><b>Card ignored</b></div><div>Test placement and copy; one reminder, only if due</div>
+      </div>
+    </div>
+    <div>
+      <div class="mk"><span class="n">10.2</span><span class="l">Limits</span></div>
+      <ul class="list am">
+        <li>6 interviews, 26 survey answers, one network</li>
+        <li>Replay shows what it would say, not what people would do</li>
+        <li>Under 4% of posts state city or household</li>
+        <li>The replay used two models after the free AI quota ran out</li>
+        <li>Off-app hiring stays: pro rules are out of scope</li>
+      </ul>
+      <div class="mk" style="margin-top:12px"><span class="n">10.3</span><span class="l">Links</span></div>
+      <p><a target="_blank" rel="noopener" href="https://home-services-discovery.streamlit.app/?embed=true">Discovery Engine ↗</a><br>
+        <a target="_blank" rel="noopener" href="https://ghar-fix.streamlit.app/?embed=true">Ghar Next MVP ↗</a><br>
+        <span class="muted">AI Evidence Log ↗ (link to be added)</span></p>
+    </div>
+  </div>
+  <div class="sowhat"><b class="k">Next:</b> run the A/B test. The user tests are the first unseen check.</div>
+  <div class="foot"><span>step10_metrics_risks.md lists all 12 risks</span><span>10</span></div>
+</section>
+
+</body>
+</html>

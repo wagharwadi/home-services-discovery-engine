@@ -3,7 +3,7 @@
 ## v2 (28 Nov): Ghar Next replaces Ghar Fix
 **Why it changed:**
 - **Ghar Fix (v1, below) waited for the customer to bring a problem.** But the research says that at the moment of need, people don't think of UC; they ask the building group.
-- **Ghar Next starts at the one moment UC has their attention: right after the first job.** 5 of 6 interviewees expected something then, and nothing came.
+- **Ghar Next starts at the one moment UC has their attention: right after the first job.** 5 of 6 interviewees expected a reminder or follow-up then; most got only a rating request.
 
 **The flow** (`mvp_app.py` + `web_next/`, with the plan rules in `ghar_plan.py` and the agent in `ghar_core.py`, unchanged):
 1. **Booking done:** a booking-complete screen with one new card, "What does your home need next?".
