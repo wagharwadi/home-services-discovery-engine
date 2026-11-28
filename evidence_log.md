@@ -277,6 +277,15 @@ The agent inside both is the same (`ghar_core.py`, job guide `data/job_guide.csv
   - The interview guide gained four follow-ups (F1–F4) for the five opportunities the brief allows, each marked unprompted or prompted in the notes.
   - **Problem locked (decision gate 2):** customers don't think of UC for their next, different home job. "Remember when it's due" is a secondary feature.
   - **MVP redesigned (Ghar Fix → Ghar Next).** The first version only answered when the customer came with a problem, but the problem is that they don't come. Ghar Next moves the entry point to right after the first booking, builds the customer's own 90-day plan, and keeps the tested agent for "something broke?".
+- **29 Nov:**
+  - **Eval v3** on the 34-job guide: no regressions (§8).
+  - **Success metrics and risks written** (`step10_metrics_risks.md`):
+    - Business metric: R90. Product outcome: **cross-category** R90.
+    - Leading indicators from the home check to booking.
+    - Guardrails: nudge rate 0, DIY-first rate, due-date honesty, refunds and redos and turn-offs vs control.
+    - A **rule-override rate** as a label-free early warning for the agent.
+  - **A/B test sized from public numbers:** about 0.76M first-time users a quarter means a 10% arm for one month can detect a 2-point lift.
+  - **12 risks**, each with a fix.
   - **Why not reminders as the main problem:** for long-cycle anchors (AC, cleaning, pest control), the next due date usually falls after 90 days.
   - **Why not the preferred pro:** a fix needs pro availability, which is pro management (banned), and the MVP can't book or message pros.
   - **Why not small jobs or off-app hiring:** their main levers are banned (pricing, pro rules).
