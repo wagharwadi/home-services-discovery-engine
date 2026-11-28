@@ -233,3 +233,8 @@ These are associations, and returners may open UC first *because* they return.
   - **Golden set, survey and interviews handed to a second person** (the Fellow's guide), with a written pack (`for_guide/`). Labelling stays by hand with no AI tools.
   - The labeller's copy of the golden set drops the `pick_reason` column (e.g. "probably off-topic"), so the labels aren't steered by why an item was picked. The AI still has no answers for the 24 items.
   - The interview guide gained four follow-ups (F1–F4) for the five opportunities the brief allows, each marked unprompted or prompted in the notes.
+  - **Problem locked (decision gate 2):** customers don't think of UC for their next, different home job. "Remember when it's due" is a secondary feature.
+  - **Why not reminders as the main problem:** for long-cycle anchors (AC, cleaning, pest control), the next due date usually falls after 90 days.
+  - **Why not the preferred pro:** a fix needs pro availability, which is pro management (banned), and the MVP can't book or message pros.
+  - **Why not small jobs or off-app hiring:** their main levers are banned (pricing, pro rules).
+  - Options and scoring: `step8_problem_options.md`; locked statement: `step8_problem_definition.md`.
