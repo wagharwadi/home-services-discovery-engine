@@ -736,7 +736,30 @@ exactly that gap.""")
         st.info("24 items were picked by keyword rules (no AI) and are being labelled by hand. The engine's answers for them "
                 "are held back until the hand labels are saved, so the comparison is fair. Agreement appears here after that.")
     else:
-        st.dataframe(gold, hide_index=True, width="stretch")
+        g = gold[gold.field != "main_reason_node"]
+        key = g[g.field.isin(["is_relevant", "return_signal", "alternative", "main_reason"])]
+        n_items = gold.uid.nunique()
+        st.markdown(f"A person labelled **{n_items} items by hand** before the AI saw them. The AI agreed on "
+                    f"**{int(g.match.sum())} of {len(g)}** field values (**{g.match.mean():.0%}**), and on "
+                    f"**{key.match.mean():.0%}** of the four fields the findings rest on (relevance, came back or not, "
+                    "what they used instead, main reason).")
+        per = (g.groupby("field", sort=False).match.agg(Compared="size", Agreed="sum").reset_index()
+               .rename(columns={"field": "Field"}))
+        per["Agreement"] = (per.Agreed / per.Compared * 100).round().astype(int).astype(str) + "%"
+        names = {"is_relevant": "Relevant to the question", "category": "Service", "stage": "Stage of the journey",
+                 "return_signal": "Came back or not", "need_trigger": "What triggered the need",
+                 "alternative": "What they used instead", "main_reason": "Main reason", "household": "Household",
+                 "city_tier": "City", "acquisition": "How they found UC"}
+        per["Field"] = per.Field.map(names)
+        st.dataframe(per, hide_index=True, width="stretch")
+        st.caption("Fields other than relevance are compared on the items the labeller judged relevant. Most category "
+                   "misses are 'about the app in general' vs 'can't tell'. With 24 items, rates are rough (about ±7 points).")
+        with st.expander(f"The {int((~g.match).sum())} disagreements"):
+            st.dataframe(g[~g.match].assign(field=lambda d: d.field.map(names), human=lambda d: d.human.map(pretty),
+                                            ai=lambda d: d.ai.map(pretty))
+                         .rename(columns={"uid": "Item", "source": "Source", "field": "Field", "human": "Hand label",
+                                          "ai": "AI"})[["Item", "Source", "Field", "Hand label", "AI"]],
+                         hide_index=True, width="stretch")
 
     st.subheader("Where AI output was rejected or corrected")
     st.markdown("""1. **Test batch before the full run:** "UC should add nail art" was tagged *didn't know UC offers it* →

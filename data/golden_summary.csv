@@ -1,0 +1,14 @@
+field,n,agree,rate
+is_relevant,24,23,0.958
+category,21,14,0.667
+stage,21,16,0.762
+return_signal,21,18,0.857
+need_trigger,21,20,0.952
+alternative,21,17,0.81
+main_reason,21,17,0.81
+household,21,19,0.905
+city_tier,21,21,1.0
+acquisition,21,21,1.0
+main_reason_node,21,19,0.905
+ALL 10 fields,213,186,0.873
+KEY 4 fields,87,75,0.862

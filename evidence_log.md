@@ -51,8 +51,39 @@ Collected on 26 Nov 2026. **19,343 raw items → 11,687 relevant.** The full tab
 - Buckets aimed at our hypotheses: same pro off the app, local or referral alternatives, stopped or switched, regular users, after-the-job warranty or redo, price vs others, urgent breakdowns, "happy but…".
 - Hard cases: 2 Hinglish comments (one from a UC worker, one from an investor) and 2 likely off-topic items.
 
-**Labels:** 10 fields from `taxonomy.py`, filled **by hand** in `data/golden_set.xlsx` before the engine runs.
-*(agreement results after step 5)*
+**Labels:** 10 fields from `taxonomy.py`, filled **by hand** by a second person (the Fellow's guide) on 28 Nov. Their copy had no `pick_reason` column, so labels weren't steered by why an item was picked. Saved as `data/golden_set_labelled.xlsx`. The AI tagged the 24 only **after** the labels were saved: same model, prompt `extract_v1` and evidence check `verify_v1` as every other item (`data/tagged_golden.jsonl`).
+
+**Agreement, AI vs hand labels** (`golden_agreement.py` → `data/golden_summary.csv`, item by item in `data/golden_agreement.csv`). Fields other than relevance are compared on the 21 items the labeller judged relevant.
+
+| Field | Compared | Agreed | Rate |
+|---|---|---|---|
+| is_relevant | 24 | 23 | 96% |
+| category | 21 | 14 | 67% |
+| stage | 21 | 16 | 76% |
+| return_signal | 21 | 18 | 86% |
+| need_trigger | 21 | 20 | 95% |
+| alternative | 21 | 17 | 81% |
+| main_reason | 21 | 17 | 81% |
+| household | 21 | 19 | 90% |
+| city_tier | 21 | 21 | 100% |
+| acquisition | 21 | 21 | 100% |
+| **All 10 fields** | **213** | **186** | **87%** |
+| **Key 4** (relevance, return, alternative, main reason) | **87** | **75** | **86%** |
+| main_reason at node level (N/C/W/F/+) | 21 | 19 | 90% |
+
+All 24 AI evidence quotes were found word for word in the texts. With only 24 items, these rates are rough: about ±7 points on the key fields.
+
+**What the 27 disagreements show:**
+- **Category (67%) is mostly a definition overlap.** 5 of the 7 are "about the app in general" (human) vs "can't tell" (AI) when no service is named. Without that pair, category agrees on 19 of 21.
+- **The AI over-infers from loose wording** (3 cases):
+  - "booking for my mother" → *family with kids*.
+  - Telling neighbours to stay away → *found an alternative through referrals*.
+  - A professional asking to "deal directly" → *the customer uses the same pro off the app*.
+  So counts of alternatives and household may run slightly high.
+- **The AI missed an explicit return once.** "Today when I booked again" → *unknown* (human: came back). The strict evidence pass leans toward *unknown*, which undercounts returners rather than inventing them.
+- **Judgment calls where both readings hold** (3 cases): a 5★ but angry movers review (*won't return* vs *unknown*); a Snabbit review praising UC InstaHelp (*refund issue* vs *praise*); a Hinglish comment about servicing one's own AC (*relevant* vs *not*).
+
+**So what:** at 86% on the key fields, the tags are good enough to compare groups of items, not to state any single item's tag as fact. The findings rest on counts and shares across many items; the tags on a quote card are the AI's reading of that one comment.
 
 ## 5. Where I rejected or corrected AI output
 **#1: Test batch before the full run (26 Nov, prompt `extract_v1` draft).** One mixed batch of 25 items from all 6 customer sources, read line by line. Three kinds of wrong tags were rejected and the prompt and label list were fixed before tagging anything for real:
