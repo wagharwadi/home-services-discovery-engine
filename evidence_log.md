@@ -5,7 +5,7 @@
 ## 1. Overview
 - **Business goal:** raise the share of customers who complete another booking within 90 days of a completed core-category booking (the anchor booking). InstaHelp, redos, warranty claims and refunded bookings are excluded.
 - **Discovery Engine:** https://home-services-discovery.streamlit.app/?embed=true
-- **MVP:** *(link after step 9)*
+- **MVP (Ghar Fix):** https://ghar-fix.streamlit.app/?embed=true
 - **Stack:** Python · Gemini API (Groq as backup) · `google-play-scraper` · Apple review feed · YouTube Data API v3 · Streamlit
 
 ## 2. Sources and volume analysed

@@ -1,4 +1,4 @@
-name: Keep the Discovery Engine awake
+name: Keep the Discovery Engine and Ghar Fix awake
 
 on:
   schedule:
@@ -11,7 +11,7 @@ permissions:
 jobs:
   visit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -21,3 +21,4 @@ jobs:
       - run: python .github/keep_awake.py
         env:
           APP_URL: "https://home-services-discovery.streamlit.app/"
+          MVP_URL: "https://ghar-fix.streamlit.app/"
