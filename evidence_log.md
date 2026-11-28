@@ -156,7 +156,36 @@ Based on 9,961 core-category items from 6 public sources, tagged by one model, w
 5. **Public data can't compare city, household or channel.** Posts state them only 3.6%, 1.5% and 1.0% of the time. Groups under 30 items aren't compared. The screener asks all three directly.
 
 ## 7. AI discovery vs primary research
-*(step 7)*
+**Bottom line:** the interviews confirm all five opportunities the brief allows. They also show the two smallest in public data are among the biggest in people's lives: no reminder when a service is due, and not knowing what else UC does. Full write-up in `step7_synthesis.md`.
+
+**Sources:**
+- **Interviews:** 6, run by the Fellow's guide. Notes typed up by the interviewer and received on 28 Nov; *call dates to be added*.
+- **Survey:** 28 sign-up responses typed into a sheet by the guide (no form timestamps). 26 booked in the last 6 months and are analysed.
+- **Limits:** a small, self-selected sample. The F1–F4 follow-ups were added on 28 Nov, so their unprompted/prompted marks are treated as indicative.
+
+| Engine theme (items · node) | Interviews | Verdict |
+|---|---|---|
+| No reminder when a service is due (6 · C) | 5 of 6 expected a reminder or follow-up | **Confirmed, much bigger than public data showed** |
+| Can't find a service UC offers (69 · C) | All 6 unaware of at least one service; 3 lost or stalled a real job in one | **Confirmed, bigger than public data showed** |
+| Can't rebook my preferred professional (83 · W) | Returners already request their pro; a non-returner didn't know how | **Confirmed, nuanced: awareness of the feature** |
+| Hiring the same pro off the app (36 · W) | 2 of 6, both offered by the pro | **Confirmed; the fixes are mostly banned** |
+| Small jobs don't seem worth booking (96 · W) | 5 of 6; minimum charge, slots, local person is faster | **Confirmed; the main levers are banned** |
+| *(not in engine)* Landlord or building decides | 3 of 6 | **New**; no customer-side fix |
+| *(not in engine)* Appliance repairs go to the brand's service centre | 3 of 6 (2 said it was under warranty) | **New**; structural |
+
+**Survey (26):** came back within ~3 months:
+
+| Group | Came back |
+|---|---|
+| People who open UC first (or "it depends") | 14 of 14 |
+| People who first call someone they know or ask a group | 1 of 11 |
+| Booked two or more types of service | 12 of 16 |
+| Booked only one type | 3 of 10 |
+| First found UC in an emergency search | 1 of 7 |
+
+These are associations, and returners may open UC first *because* they return.
+
+**Where the AI was wrong about size:** the engine ranked reminders last (6 items) because public posts describe what went wrong, not what never happened. This is the brief's "loud minority" bias in action, and the reason primary research was needed.
 
 ## 8. MVP evaluation
 *(step 9)*
