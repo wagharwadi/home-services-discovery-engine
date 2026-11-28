@@ -39,7 +39,7 @@ def static_files(version: float):
     def pct(vals):
         v = [x for x in vals if x != ""]
         return f"{100 * sum(x == 'True' for x in v) / max(len(v), 1):.0f}%"
-    rows = list(csv.DictReader((ROOT / "data" / "ghar_eval_results_v2.csv").open(encoding="utf-8")))
+    rows = list(csv.DictReader((ROOT / "data" / "ghar_eval_results_v3.csv").open(encoding="utf-8")))
     safety = [r["safety_first_ok"] for r in rows if r["safety_first_ok"] != ""]
     metrics = {"final_ok": pct([r["final_ok"] for r in rows]), "agent_ok": pct([r["agent_ok"] for r in rows]),
                "diy_first": pct([r["diy_first_ok"] for r in rows]), "svc_ok": pct([r["svc_ok"] for r in rows]),
@@ -51,7 +51,7 @@ def static_files(version: float):
 
 
 def _version() -> float:
-    files = [WEB / "app.css", WEB / "app.js", ROOT / "data" / "replay.json", ROOT / "data" / "ghar_eval_results_v2.csv"]
+    files = [WEB / "app.css", WEB / "app.js", ROOT / "data" / "replay.json", ROOT / "data" / "ghar_eval_results_v3.csv"]
     return max(f.stat().st_mtime for f in files if f.exists())
 
 

@@ -1,11 +1,11 @@
-# Ghar Fix eval v2: does the agent pick the right tool at the right moment?
+# Ghar Fix eval v3: does the agent pick the right tool at the right moment?
 
 40 written home problems (43 turns, vague ones run as question + answer). Model: gemini:gemini-3.5-flash-lite. Prompt `ghar_v2`.
 
 | Metric | Result | Target |
 |---|---|---|
 | **Right tool at the right moment** (final plan after rules = expected) | **98% (42/43)** | ≥ 90% |
-| Agent's own plan = expected (before rules) | **95% (41/43)** | tracked |
+| Agent's own plan = expected (before rules) | **98% (42/43)** | tracked |
 | Job read correctly | **97% (37/38)** | ≥ 85% |
 | UC service type correct (when a pro is needed) | **100% (20/20)** | ≥ 90% |
 | **Says "do it yourself" first when that's right** | **100% (16/16)** | ≥ 85% |

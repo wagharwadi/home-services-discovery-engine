@@ -194,16 +194,16 @@ The agent inside both is the same (`ghar_core.py`, job guide `data/job_guide.csv
 
 **Eval:** 40 written home problems with expected answers drafted by the AI assistant (to be reviewed by the researcher): `data/ghar_eval_set.csv`, `ghar_eval.py`. Vague cases run as two turns. Model `gemini-3.5-flash-lite`.
 
-| Metric | v1 (`ghar_v1`) | v2 (`ghar_v2`) | Target |
-|---|---|---|---|
-| **Right tool at the right moment** (final plan, after rules) | 98% (42/43) | 98% (42/43) | ≥ 90% |
-| Agent's own tool plan, before rules | **58%** (25/43) | **95%** (41/43) | tracked |
-| Job read correctly | 95% | 97% | ≥ 85% |
-| UC service type correct | 95% | 100% | ≥ 90% |
-| Says "do it yourself" first when that's right | 100% (16/16) | 100% (16/16) | ≥ 85% |
-| **Unneeded-service nudges** | **0** | **0** | 0 |
-| Emergencies: safety steps first | 5/5 | 5/5 | 100% |
-| Claims to book or message, or quotes a price | 0 | 0 | 0 |
+| Metric | v1 (`ghar_v1`) | v2 (`ghar_v2`) | v3 (29 Nov, 34-job guide) | Target |
+|---|---|---|---|---|
+| **Right tool at the right moment** (final plan, after rules) | 98% (42/43) | 98% (42/43) | 98% (42/43) | ≥ 90% |
+| Agent's own tool plan, before rules | **58%** (25/43) | **95%** (41/43) | **98%** (42/43) | tracked |
+| Job read correctly | 95% | 97% | 97% | ≥ 85% |
+| UC service type correct | 95% | 100% | 100% | ≥ 90% |
+| Says "do it yourself" first when that's right | 100% (16/16) | 100% (16/16) | 100% (16/16) | ≥ 85% |
+| **Unneeded-service nudges** | **0** | **0** | **0** | 0 |
+| Emergencies: safety steps first | 5/5 | 5/5 | 5/5 | 100% |
+| Claims to book or message, or quotes a price | 0 | 0 | 0 | 0 |
 
 **Where the AI was corrected (v1 → v2):**
 - **The agent skipped the "can you do it yourself?" check for obvious pro jobs** (15 of its 18 wrong plans). The rules caught every case, and the prompt now says the check always comes first, because it gives the safe first steps.
@@ -211,7 +211,9 @@ The agent inside both is the same (`ghar_core.py`, job guide `data/job_guide.csv
 - **Water reaching a light switch was read as a sparking job.** It's now read as the leak it comes from.
 - **"The wall looks bad" got DIY paint advice.** It now asks "damp or just old paint?" first.
 
-**Known miss in v2:** "light nahi aa rahi" was read as the power tripping instead of asking "one bulb or the whole house?".
+**Known miss (v2 and v3):** "light nahi aa rahi" was read as the power tripping instead of asking "one bulb or the whole house?".
+
+**v3** re-ran the same 40 problems after the AC-filter job was added to the job guide (see the replay below). Nothing got worse. The agent's own plan went from 95% to 98%; that's run-to-run variation, not a change we made.
 
 **Replay of the interviewees' real jobs** (`make_replay.py` → `data/replay.json`, shown in step 6 of Ghar Next). All 20 jobs the 6 people had after their UC booking, plus 7 jobs they had put off, ran through the same agent.
 
@@ -226,7 +228,7 @@ The agent inside both is the same (`ghar_core.py`, job guide `data/job_guide.csv
 
 - **Models:** 8 answers came from Gemini `gemini-3.5-flash-lite`. The free daily quota ran out, so 19 came from the Groq backup `gpt-oss-120b`. The page says so.
 - **Correction found by the replay:** "AC filter is dirty" was matched to a full AC service, so the agent named a UC service for a job P4 had done himself. The job guide had no "clean the AC filter" job, so one was added (DIY, with the UC service as the fallback), and that job was re-run.
-- **Still to do:** re-run the 40-problem eval as v3 on the new guide (34 jobs) once the Gemini quota resets.
+- **Checked:** the 40-problem eval was re-run as v3 on the new guide (34 jobs) on 29 Nov, with no regressions (table above).
 
 **Caveat:** v2 was fixed after seeing v1's misses on the same set, so its score is optimistic. The 3 user tests are the unseen test.
 

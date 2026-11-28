@@ -23,7 +23,7 @@ GUIDE = {r["job_id"]: r for r in csv.DictReader((ROOT / "data" / "job_guide.csv"
 SERVICES = sorted({r["uc_service"] for r in GUIDE.values()})
 PLAN_TOOLS = ["safety_first", "ask_one_question", "diy_check", "match_uc_service", "job_brief", "due_date"]
 FLAGS = ["gas_smell", "sparking_or_burning", "water_near_wiring", "flooding"]
-PROMPT_VERSION = "ghar_v2"
+PROMPT_VERSION = "ghar_v2"   # job guide: 34 jobs from 28 Nov (AC filter added)
 
 SAFETY_TEXT = {
     "gas_smell": ["Don't switch any light, fan or appliance on or off, and don't light anything.",
