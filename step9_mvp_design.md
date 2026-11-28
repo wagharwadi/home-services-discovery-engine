@@ -1,4 +1,34 @@
-# Step 9: MVP design (draft for approval)
+# Step 9: MVP design
+
+## v2 (28 Nov): Ghar Next replaces Ghar Fix
+**Why it changed:**
+- **Ghar Fix (v1, below) waited for the customer to bring a problem.** But the research says that at the moment of need, people don't think of UC; they ask the building group.
+- **Ghar Next starts at the one moment UC has their attention: right after the first job.** 5 of 6 interviewees expected something then, and nothing came.
+
+**The flow** (`mvp_app.py` + `web_next/`, with the plan rules in `ghar_plan.py` and the agent in `ghar_core.py`, unchanged):
+1. **Booking done:** a booking-complete screen with one new card, "What does your home need next?".
+2. **Home check:** rent or own, what the home has, roughly when each was last done, and an optional problem in the customer's own words.
+3. **Agent at work:** each tool lights up, tagged AI or rules.
+4. **Your next 90 days:**
+   - what's due, on a timeline;
+   - what's held back because it isn't due yet (the no-nudge rule);
+   - the problem answered: DIY first, or the UC service;
+   - "UC also covers" for the home's needs only;
+   - a calendar file.
+5. **Something broke?:** the tested Ghar Fix agent.
+6. **Replay:** every later job of the 6 interviewees, run through the same agent (`make_replay.py` → `data/replay.json`), next to what they actually did.
+7. **Why it works:** the eval numbers, what it never does, and how it would be measured live.
+
+**How it feels:**
+- **Guided, like the Groww MVP.** Each step moves on by itself once its checks pass, with a countdown on Next. Touching the page or pressing "Stay here" stops it.
+- **A built-in demo.** "Watch the demo" plays a sample customer through every step; touching anything hands control back.
+- **The look:** a home-services app style (white, black type, soft tiles, purple accent).
+
+**Hosting:** the same Streamlit Community Cloud app. The page is a Streamlit custom component (`st.components.v2`) that sends requests to Python and keeps its own state between them (tested 28 Nov).
+
+---
+
+## v1: Ghar Fix (draft approved 28 Nov, superseded)
 
 **What it is:** a home-job helper for UC customers. You describe any problem at home in your own words, like "balcony wall has seepage" or "kitchen mein cockroach". An agent works out four things:
 - what the job is;

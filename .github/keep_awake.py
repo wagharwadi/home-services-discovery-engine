@@ -12,7 +12,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 APPS = [(os.environ.get("APP_URL", "").strip(), "Why customers don"),          # engine headline (before the ')
-        (os.environ.get("MVP_URL", "").strip(), "Something at home needs fixing")]
+        (os.environ.get("MVP_URL", "").strip(), "What does your home need next")]  # Ghar Next's first screen
 APPS = [(u, m) for u, m in APPS if u.startswith(("https://", "http://"))]
 
 if not APPS:
@@ -32,7 +32,8 @@ with sync_playwright() as p:
             print(f"{url} was asleep: waking it.")
             wake.first.click()
         for _ in range(36):                             # up to ~3 minutes; the app renders inside an iframe
-            if any(mark in (f.content() or "") for f in page.frames):
+            # locators also look inside the app's custom component (an open shadow root), which page HTML doesn't show
+            if any(f.get_by_text(mark).count() for f in page.frames):
                 print(f"{url} is up.")
                 break
             page.wait_for_timeout(5_000)

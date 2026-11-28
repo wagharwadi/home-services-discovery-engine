@@ -5,7 +5,7 @@
 ## 1. Overview
 - **Business goal:** raise the share of customers who complete another booking within 90 days of a completed core-category booking (the anchor booking). InstaHelp, redos, warranty claims and refunded bookings are excluded.
 - **Discovery Engine:** https://home-services-discovery.streamlit.app/?embed=true
-- **MVP (Ghar Fix):** https://ghar-fix.streamlit.app/?embed=true
+- **MVP (Ghar Next):** https://ghar-fix.streamlit.app/?embed=true
 - **Stack:** Python · Gemini API (Groq as backup) · `google-play-scraper` · Apple review feed · YouTube Data API v3 · Streamlit
 
 ## 2. Sources and volume analysed
@@ -188,7 +188,9 @@ These are associations, and returners may open UC first *because* they return.
 **Where the AI was wrong about size:** the engine ranked reminders last (6 items) because public posts describe what went wrong, not what never happened. This is the brief's "loud minority" bias in action, and the reason primary research was needed.
 
 ## 8. MVP evaluation
-**MVP:** *Ghar Fix*, a home-job helper agent (`mvp_app.py`, core `ghar_core.py`, job guide `data/job_guide.csv`, design `step9_mvp_design.md`). One AI call reads the message and proposes a tool plan. Fixed rules check that plan, and every tool after reading is rules or templates.
+**MVP:** *Ghar Next* (v2, 28 Nov), a guided flow that starts right after the first booking. It runs a home check, the agent at work, the customer's next 90 days, "something broke?", a replay of the interviewees' real jobs, and the proof (`mvp_app.py`, `web_next/`, `ghar_plan.py`; design in `step9_mvp_design.md`). It replaced *Ghar Fix* (v1, `mvp_app_v1.py`), which waited for the customer to bring a problem. That contradicts the finding that people don't think of UC at that moment.
+
+The agent inside both is the same (`ghar_core.py`, job guide `data/job_guide.csv`). One AI call reads the message and proposes a tool plan. Fixed rules check that plan, and every tool after reading is rules or templates. The 90-day plan is rules only: an item counts as due only within the 90-day window, and everything else is listed as held back.
 
 **Eval:** 40 written home problems with expected answers drafted by the AI assistant (to be reviewed by the researcher): `data/ghar_eval_set.csv`, `ghar_eval.py`. Vague cases run as two turns. Model `gemini-3.5-flash-lite`.
 
@@ -257,6 +259,7 @@ These are associations, and returners may open UC first *because* they return.
   - The labeller's copy of the golden set drops the `pick_reason` column (e.g. "probably off-topic"), so the labels aren't steered by why an item was picked. The AI still has no answers for the 24 items.
   - The interview guide gained four follow-ups (F1–F4) for the five opportunities the brief allows, each marked unprompted or prompted in the notes.
   - **Problem locked (decision gate 2):** customers don't think of UC for their next, different home job. "Remember when it's due" is a secondary feature.
+  - **MVP redesigned (Ghar Fix → Ghar Next).** The first version only answered when the customer came with a problem, but the problem is that they don't come. Ghar Next moves the entry point to right after the first booking, builds the customer's own 90-day plan, and keeps the tested agent for "something broke?".
   - **Why not reminders as the main problem:** for long-cycle anchors (AC, cleaning, pest control), the next due date usually falls after 90 days.
   - **Why not the preferred pro:** a fix needs pro availability, which is pro management (banned), and the MVP can't book or message pros.
   - **Why not small jobs or off-app hiring:** their main levers are banned (pricing, pro rules).

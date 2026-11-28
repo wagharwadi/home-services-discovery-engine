@@ -5,7 +5,7 @@
 *Educational student project, built on public data only. No customer personal data is stored here.*
 
 - **Live dashboard:** https://home-services-discovery.streamlit.app/?embed=true
-- **MVP, Ghar Fix** (a home-job helper agent; `mvp_app.py`, eval in [`ghar_eval.md`](ghar_eval.md)): https://ghar-fix.streamlit.app/?embed=true
+- **MVP, Ghar Next** (what your home needs next, right after the first booking; `mvp_app.py` + `web_next/`, agent eval in [`ghar_eval.md`](ghar_eval.md)): https://ghar-fix.streamlit.app/?embed=true
 - **AI Evidence Log** (sources, prompts, golden set, AI corrections): [`evidence_log.md`](evidence_log.md)
 
 ## What it does
