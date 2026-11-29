@@ -6,7 +6,7 @@
 
 - **Live dashboard:** https://home-services-discovery.streamlit.app/?embed=true
 - **MVP, Ghar Next** (what your home needs next, right after the first booking; `mvp_app.py` + `web_next/`, agent eval in [`ghar_eval.md`](ghar_eval.md)): https://ghar-fix.streamlit.app/?embed=true
-- **AI Evidence Log** (sources, prompts, golden set, AI corrections): [`evidence_log.md`](evidence_log.md)
+- **AI Evidence Log** (sources, prompts, golden set, AI corrections): https://home-services-discovery.streamlit.app/evidence_log?embed=true (source: [`evidence_log.md`](evidence_log.md))
 
 ## What it does
 1. **Collects** public customer voice: app-store reviews, YouTube comments, consumer-complaint posts, other apps' reviews that mention the company, and the company's own shareholder letters (`collect/`). 19,343 raw items, of which 11,687 are relevant after cleaning (`clean_filter.py`).

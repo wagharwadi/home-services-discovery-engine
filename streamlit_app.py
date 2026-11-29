@@ -28,7 +28,7 @@ from llm import ask_json  # noqa: E402
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 SESSION_CAP, DAILY_CAP = 12, 250          # protect the free API quota
-EVIDENCE_LOG_URL = os.getenv("EVIDENCE_LOG_URL", "")
+EVIDENCE_LOG_URL = os.getenv("EVIDENCE_LOG_URL", "https://home-services-discovery.streamlit.app/evidence_log?embed=true")
 # colour-blind-safe: blue vs orange (big hue + lightness gap), never red-vs-green as the only signal
 INK, MUTED, LINE, SOFT = "#1E2330", "#5F6673", "#E3E6EB", "#F5F6F8"
 ACCENT, ACCENT_SOFT, BASE, HL = "#2F5BD3", "#EAF0FD", "#C9D3E6", "#D9822B"

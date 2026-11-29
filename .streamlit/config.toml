@@ -8,3 +8,6 @@ textColor = "#44475B"
 
 [browser]
 gatherUsageStats = false
+
+[client]
+showSidebarNavigation = false   # pages/ (the Evidence Log) is reached by its own link, not a sidebar menu

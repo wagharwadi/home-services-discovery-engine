@@ -7,6 +7,7 @@
 - **Discovery Engine:** https://home-services-discovery.streamlit.app/?embed=true
 - **MVP (Ghar Next):** https://ghar-fix.streamlit.app/?embed=true
 - **Deck:** `NL_UrbanCompany.pdf` (10 slides)
+- **This log online:** https://home-services-discovery.streamlit.app/evidence_log?embed=true (with Word and PDF downloads)
 - **Stack:** Python · Gemini API (Groq as backup) · `google-play-scraper` · Apple review feed · YouTube Data API v3 · Streamlit
 
 ## 2. Sources and volume analysed
