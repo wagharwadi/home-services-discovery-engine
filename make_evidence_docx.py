@@ -147,7 +147,7 @@ def main():
             else:
                 inline(p, stripped)
         i += 1
-    doc.core_properties.author = "NextLeap fellow"
+    doc.core_properties.author = "Shrirang Bhale"
     doc.core_properties.title = "AI Evidence Log: Urban Company 90-day rebook rate"
     doc.save(OUT)
     print("saved", OUT.name)

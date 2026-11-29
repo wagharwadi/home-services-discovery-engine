@@ -2,6 +2,8 @@
 
 **Question:** why don't customers book again within 90 days of a completed home-service booking, and which of those reasons can a customer-side product fix?
 
+**Prepared by:** Shrirang Bhale (NextLeap fellow)
+
 *Educational student project, built on public data only. No customer personal data is stored here.*
 
 - **Live dashboard:** https://home-services-discovery.streamlit.app/?embed=true

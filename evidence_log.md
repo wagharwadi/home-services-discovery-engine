@@ -1,5 +1,7 @@
 # AI Evidence Log: Urban Company 90-Day Rebook Rate
 
+**Prepared by:** Shrirang Bhale (NextLeap fellow)
+
 *Educational student project. No customer personal data was kept.*
 
 ## 1. Overview
