@@ -6,6 +6,7 @@
 - **Business goal:** raise the share of customers who complete another booking within 90 days of a completed core-category booking (the anchor booking). InstaHelp, redos, warranty claims and refunded bookings are excluded.
 - **Discovery Engine:** https://home-services-discovery.streamlit.app/?embed=true
 - **MVP (Ghar Next):** https://ghar-fix.streamlit.app/?embed=true
+- **Deck:** `NL_UrbanCompany.pdf` (10 slides)
 - **Stack:** Python · Gemini API (Groq as backup) · `google-play-scraper` · Apple review feed · YouTube Data API v3 · Streamlit
 
 ## 2. Sources and volume analysed
@@ -35,9 +36,10 @@ Collected on 26 Nov 2026. **19,343 raw items → 11,687 relevant.** The full tab
 | 1. Collect | `collect/*.py` | Public posts only, `robots.txt` checked first; Play reviews sampled evenly by star (3,000 per star) | The real star mix is saved for reweighting (`play_store_meta.json`) |
 | 2. Clean | `clean_filter.py` | Removes phone numbers, emails and names after "my name is"; dedupes; drops items under 30 characters or 6 words; filters each source to customer-side posts | 19,343 → 11,687 items; counts per source in `source_counts.csv` |
 | 3. Tag | `step5_extract.py` (prompt `extract_v1`) | AI tags every customer item with 10 fixed fields from `taxonomy.py`, plus a secondary reason, the market, the expectation after the job, the unmet need and a supporting quote. Batches of 25, temperature 0 | Each value must be from the allowed list, otherwise it becomes unknown or other and is logged. Each quote is checked word for word against the original text. The 24 golden items are held out |
+| 3b. Evidence check | `step5_verify.py` (prompt `verify_v1`) | A second pass on every item tagged *came back*, *won't return* or a need trigger: the AI must copy the exact words that show it | If the words aren't in the text, the tag goes back to unknown (§5 #2) |
 | 4. Golden check | `golden_agreement.py` | Compares the AI's tags with the hand labels field by field, plus main reason at metric-tree level | Run only after the hand labels are saved |
-| 5. Themes | `step5_themes.py` | The AI proposes 12–16 themes from a sample stratified by reason; **a human reviews and edits them**; then every item is assigned to a theme | *(after tagging)* |
-| 6. Analyse | `step5_analyze.py` | Reason shares raw vs reweighted to the real star mix vs other sources; came back vs left; alternatives; splits by category, city, household and channel; opportunity score | *(after tagging)* |
+| 5. Themes | `step5_themes.py` | The AI proposes 12–16 themes from a sample stratified by reason; **a human reviews and edits them**; then every item is assigned to a theme | A person changed 8 of 16 themes (§5 #3); a written rule fixed one theme's assignments (§5 #4) |
+| 6. Analyse | `step5_analyze.py` | Reason shares raw vs reweighted to the real star mix vs other sources; came back vs left; alternatives; splits by category, city, household and channel; opportunity score | Groups under 30 items aren't compared; every split shows its share of 1–2★ reviews and how many posts state the field |
 
 **Model:** Gemini `gemini-3.5-flash-lite` for tagging (one model for the whole dataset; see the decision log), Gemini `gemini-3.5-flash` for theme proposals. Groq `gpt-oss-120b` is a backup only, and it is switched off for tagging runs.
 
@@ -232,6 +234,8 @@ The agent inside both is the same (`ghar_core.py`, job guide `data/job_guide.csv
 
 **Caveat:** v2 was fixed after seeing v1's misses on the same set, so its score is optimistic. The 3 user tests are the unseen test.
 
+**User tests:** 3 people from the segment, using Ghar Next on their own homes, 29 Nov – 1 Dec (kit: `for_guide/user_test_kit_ghar_next.docx`). *Results to be added.*
+
 ## 9. Decision log (dated)
 - **26 Nov:**
   - Read the brief and wrote the rules checklist.
@@ -276,6 +280,10 @@ The agent inside both is the same (`ghar_core.py`, job guide `data/job_guide.csv
   - The labeller's copy of the golden set drops the `pick_reason` column (e.g. "probably off-topic"), so the labels aren't steered by why an item was picked. The AI still has no answers for the 24 items.
   - The interview guide gained four follow-ups (F1–F4) for the five opportunities the brief allows, each marked unprompted or prompted in the notes.
   - **Problem locked (decision gate 2):** customers don't think of UC for their next, different home job. "Remember when it's due" is a secondary feature.
+  - **Why not reminders as the main problem:** for long-cycle anchors (AC, cleaning, pest control), the next due date usually falls after 90 days.
+  - **Why not the preferred pro:** a fix needs pro availability, which is pro management (banned), and the MVP can't book or message pros.
+  - **Why not small jobs or off-app hiring:** their main levers are banned (pricing, pro rules).
+  - Options and scoring: `step8_problem_options.md`; locked statement: `step8_problem_definition.md`.
   - **MVP redesigned (Ghar Fix → Ghar Next).** The first version only answered when the customer came with a problem, but the problem is that they don't come. Ghar Next moves the entry point to right after the first booking, builds the customer's own 90-day plan, and keeps the tested agent for "something broke?".
 - **29 Nov:**
   - **Eval v3** on the 34-job guide: no regressions (§8).
@@ -286,7 +294,4 @@ The agent inside both is the same (`ghar_core.py`, job guide `data/job_guide.csv
     - A **rule-override rate** as a label-free early warning for the agent.
   - **A/B test sized from public numbers:** about 0.76M first-time users a quarter means a 10% arm for one month can detect a 2-point lift.
   - **12 risks**, each with a fix.
-  - **Why not reminders as the main problem:** for long-cycle anchors (AC, cleaning, pest control), the next due date usually falls after 90 days.
-  - **Why not the preferred pro:** a fix needs pro availability, which is pro management (banned), and the MVP can't book or message pros.
-  - **Why not small jobs or off-app hiring:** their main levers are banned (pricing, pro rules).
-  - Options and scoring: `step8_problem_options.md`; locked statement: `step8_problem_definition.md`.
+  - **Deck draft:** 10 slides (`deck/NL_UrbanCompany.pdf`), built from `deck/slides.html` by `deck/build.py`. The build checks every slide automatically: no text under 19 px (14 pt), nothing off the slide or into the "so what" bar, no overflow. The checker was tested by planting errors.
