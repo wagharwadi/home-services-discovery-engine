@@ -2,7 +2,7 @@ name: Keep the Discovery Engine and Ghar Fix awake
 
 on:
   schedule:
-    - cron: "23 */4 * * *"   # every 4 hours; Community Cloud sleeps an app after 12 hours without visits
+    - cron: "23 */2 * * *"   # every 2 hours: GitHub skips some scheduled runs, and Community Cloud sleeps an app after 12 hours without visits
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 permissions:
